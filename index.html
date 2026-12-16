@@ -229,28 +229,87 @@
     .portrait .moldura::after{transform:translate(12px,12px)}
   }
 
-  /* celular: a foto do hero sangra de borda a borda */
+  /* ---------- CELULAR: o hero é um bloco único com a foto ao fundo ----------
+     A imagem preenche a altura toda do primeiro bloco e o texto assenta
+     sobre ela, protegido por um véu em degradê a partir do azul profundo. */
   @media (max-width:760px){
-    .hero{padding-top:28px;padding-bottom:0;padding-inline:0}
-    /* no mobile a pauta recua junto com o texto, encostando na margem */
-    .hero > .hero-grid > .hero-texto{
-      padding-left:calc(var(--gutter) + 14px);
-      padding-right:var(--gutter);
+    .hero{
+      padding:0;
+      min-height:calc(100svh - 62px);
+      display:grid;
+      position:relative;
+      isolation:isolate;
     }
-    .hero-texto::before{left:var(--gutter)}
-    .hero-grid{gap:34px}
-    .portrait{max-width:none;width:auto}
+    .hero-grid{
+      grid-template-columns:1fr;
+      grid-template-areas:"palco";
+      gap:0;
+      min-height:calc(100svh - 62px);
+      align-items:end;
+    }
+    /* a figura ocupa todo o bloco e vira o fundo */
+    .portrait{
+      grid-area:palco;
+      max-width:none;width:100%;height:100%;
+      margin:0;z-index:0;
+    }
+    .portrait .moldura{height:100%}
     .portrait .moldura::after{content:none}
     .portrait img{
-      width:100%;
-      aspect-ratio:4/5;
+      width:100%;height:100%;
+      aspect-ratio:auto;
       object-fit:cover;
-      object-position:50% 22%;
+      object-position:50% 16%;
+      filter:saturate(.92);
     }
-    .portrait figcaption{
-      margin-top:0;
-      padding:14px var(--gutter) 0;
-      text-align:center;
+    /* véu: transparente no topo, azul profundo embaixo, onde entra o texto */
+    .portrait .moldura::before{
+      content:"";position:absolute;inset:0;z-index:1;
+      background:linear-gradient(
+        to bottom,
+        rgba(22,32,47,.34) 0%,
+        rgba(22,32,47,.14) 22%,
+        rgba(22,32,47,.52) 46%,
+        rgba(22,32,47,.82) 64%,
+        rgba(22,32,47,.96) 82%,
+        #16202F 100%);
+    }
+    .portrait figcaption{display:none}
+
+    /* o texto assenta por cima, alinhado ao rodapé do bloco */
+    .hero-texto{
+      grid-area:palco;z-index:2;
+      align-self:end;
+      padding:0 var(--gutter) clamp(40px,8vh,64px);
+      padding-left:calc(var(--gutter) + 14px);
+    }
+    .hero-texto::before{
+      left:var(--gutter);top:auto;height:clamp(60px,12vh,96px);bottom:clamp(34px,7vh,58px);
+    }
+    /* sobre a foto, a tinta é clara nos dois temas */
+    .hero .eyebrow{color:#EBC8A8;font-size:11.5px;text-shadow:0 1px 10px rgba(16,24,36,.75)}
+    .hero h1{
+      color:#F6F1E9;
+      font-size:clamp(34px,8.6vw,46px);
+      max-width:18ch;margin-top:14px;
+    }
+    .hero h1 em{color:var(--conhaque-claro)}
+    .hero .sub{
+      color:rgba(246,241,233,.86);
+      font-size:clamp(17px,4.4vw,20px);
+      margin-top:12px;max-width:34ch;
+    }
+    /* a linha-resumo é longa demais para a capa: fica no bloco seguinte */
+    .hero .lead{display:none}
+    .hero-cta{margin-top:22px;gap:10px}
+    .hero-cta .btn{
+      flex:1 1 auto;justify-content:center;
+      padding:15px 18px;font-size:15px;
+    }
+    .hero-cta .btn-solid{background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0}
+    .hero-cta .btn-line{
+      border-color:rgba(246,241,233,.5);color:#F6F1E9;
+      background:rgba(22,32,47,.25);backdrop-filter:blur(4px);
     }
   }
 
@@ -425,6 +484,83 @@
   .foot a:hover{color:var(--conhaque-claro)}
   .foot .dados{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
   .foot .nome-rodape{font-family:var(--display);font-size:18px;color:var(--inverse-ink)}
+
+
+  /* ---------- RESPONSIVIDADE GERAL ----------
+     Abaixo de 760px a página inteira recalibra: tipografia maior em
+     relação à tela, alvos de toque de 44px+ e grades em coluna única. */
+  @media (max-width:760px){
+    body{font-size:16.5px;line-height:1.6}
+
+    /* topo: marca em duas linhas, botão com alvo confortável */
+    .topbar-in{min-height:62px;gap:12px}
+    .brand{flex-direction:column;align-items:flex-start;gap:2px}
+    .brand .nome{font-size:19px}
+    .brand .crm{font-size:9.5px;letter-spacing:.12em}
+    .btn-sm{padding:11px 15px;font-size:13px}
+
+    /* seções: respiro e títulos proporcionais à tela */
+    .sec{padding-block:clamp(46px,11vw,68px)}
+    .sec-head{margin-bottom:30px}
+    .sec-head h2{font-size:clamp(28px,7.6vw,36px);line-height:1.12}
+    .sec-head p{font-size:16px;margin-top:14px}
+    .eyebrow{font-size:11px;letter-spacing:.16em}
+
+    /* credenciais: uma coluna, com fio entre os itens */
+    .credos-in{grid-template-columns:1fr}
+    .credo{padding:20px 0;border-left:0;border-top:1px solid var(--rule-soft)}
+    .credo:first-child{border-top:0;padding-top:4px}
+    .credo dd{font-size:21px}
+    .credo dd small{font-size:13.5px}
+
+    /* etapas: empilhadas, com o fólio e o marco na mesma linha */
+    .etapa{grid-template-columns:1fr;gap:10px;padding-block:24px}
+    .momento{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
+    .momento .marco{font-size:17px}
+    .etapa h3{font-size:23px;margin-top:2px}
+    .etapa p{font-size:15.5px}
+    .etapa .entrega{font-size:13.5px;margin-top:10px;padding-top:10px}
+
+    /* áreas: uma por linha, texto maior */
+    .campos{grid-template-columns:1fr}
+    .campo{padding:24px 20px 26px}
+    .campo h3{font-size:21px}
+    .campo p{font-size:15.5px}
+
+    /* sobre: foto acima do texto, sem moldura deslocada */
+    .sobre-grid{grid-template-columns:1fr;gap:28px}
+    .sobre-foto{max-width:none}
+    .sobre-foto::after{content:none}
+    .sobre-foto img{aspect-ratio:4/3;object-fit:cover;object-position:50% 28%}
+    .sobre h2{font-size:clamp(28px,7.6vw,36px)}
+    .sobre .corpo{font-size:16px;gap:14px}
+    .sobre .assinatura{font-size:24px;margin-top:22px}
+    .registro{gap:20px;flex-direction:column}
+    .registro dd{font-size:19px}
+
+    /* quando chamar: coluna única */
+    .quando{grid-template-columns:1fr;gap:18px}
+    .quando ul{gap:16px}
+    .quando li{font-size:15.5px}
+
+    /* fechamento: botões largos */
+    .fechamento .wrap{grid-template-columns:1fr;gap:28px;padding-block:clamp(46px,11vw,68px)}
+    .fechamento h2{font-size:clamp(28px,7.6vw,38px)}
+    .fechamento p{font-size:16px}
+    .fechamento .acoes{width:100%}
+    .fechamento .acoes .btn{width:100%;justify-content:center;padding:16px 20px;font-size:15px}
+
+    /* rodapé: empilhado e legível */
+    .foot{flex-direction:column;align-items:flex-start;gap:14px;font-size:13.5px;padding-block:28px}
+    .foot .dados{flex-direction:column;align-items:flex-start;gap:8px}
+  }
+
+  /* telas bem estreitas */
+  @media (max-width:380px){
+    .hero-cta{flex-direction:column}
+    .hero-cta .btn{width:100%}
+    .momento .marco{font-size:16px}
+  }
 
   /* ---------- carregamento orquestrado ----------
      Tudo parte de um estado VISÍVEL (opacity:.001 nunca é usado como
