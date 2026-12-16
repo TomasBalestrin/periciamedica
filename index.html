@@ -31,7 +31,7 @@
     --display:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
     --body:"Manrope","Helvetica Neue",Helvetica,Arial,sans-serif;
 
-    --maxw:1140px;
+    --maxw:1180px;
     --gutter:clamp(20px,5vw,64px);
   }
 
@@ -127,7 +127,7 @@
 
   .eyebrow{
     font-family:var(--body);
-    font-size:11px;
+    font-size:12px;
     font-weight:600;
     letter-spacing:.18em;
     text-transform:uppercase;
@@ -185,9 +185,9 @@
   .hero > .portrait{order:2}
   .hero-grid{order:1;display:block}
   .hero h1{
-    font-size:clamp(38px,5.4vw,62px);
-    line-height:1.06;
-    margin-top:18px;
+    font-size:clamp(42px,6vw,78px);
+    line-height:1.04;
+    margin-top:20px;
     max-width:15ch;
     hyphens:none;
   }
@@ -199,12 +199,12 @@
     background:linear-gradient(to bottom,var(--accent),color-mix(in srgb,var(--accent) 10%,transparent));
   }
   .hero .sub{
-    font-family:var(--display);font-size:clamp(19px,2.2vw,24px);
-    line-height:1.4;color:var(--ink-2);margin-top:16px;max-width:30ch;
+    font-family:var(--display);font-size:clamp(21px,2.5vw,29px);
+    line-height:1.38;color:var(--ink-2);margin-top:18px;max-width:30ch;
   }
   .hero .lead{
-    margin-top:24px;max-width:58ch;color:var(--ink-2);font-size:15.5px;
-    padding-top:22px;border-top:1px solid var(--rule);
+    margin-top:28px;max-width:58ch;color:var(--ink-2);font-size:17px;line-height:1.7;
+    padding-top:26px;border-top:1px solid var(--rule);
   }
   .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 
@@ -228,6 +228,168 @@
     margin-top:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--ink-3);font-weight:600;
   }
+  /* ---------- faixa de credenciais ---------- */
+  .credos{
+    border-block:1px solid var(--rule);
+    background:var(--surface);
+  }
+  .credos-in{
+    display:grid;grid-template-columns:repeat(4,1fr);
+  }
+  .credo{
+    padding:34px 30px 32px;
+    border-left:1px solid var(--rule-soft);
+  }
+  .credo:first-child{border-left:0;padding-left:0}
+  .credo dt{
+    font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 7px;
+  }
+  .credo dd{margin:0;font-family:var(--display);font-size:26px;line-height:1.25;color:var(--ink)}
+  .credo dd small{display:block;font-family:var(--body);font-size:14px;color:var(--ink-3);margin-top:7px;letter-spacing:0}
+  
+  
+
+  /* ---------- seções ---------- */
+  section{scroll-margin-top:84px}
+  .sec{padding-block:clamp(72px,9vw,130px)}
+  .sec-head{
+    max-width:none;margin-bottom:clamp(44px,5.5vw,68px);
+    text-align:center;
+  }
+  .sec-head h2{margin-inline:auto;max-width:26ch}
+  .sec-head p{margin-inline:auto}
+  .sec-head h2{font-size:clamp(34px,5vw,62px);line-height:1.07;margin-top:18px}
+  .sec-head p{margin-top:20px;color:var(--ink-2);max-width:60ch;font-size:17px;line-height:1.7;text-align:center}
+
+  /* ---------- rito (etapas processuais) ---------- */
+  .rito{display:grid;gap:0}
+  .etapa{
+    display:grid;grid-template-columns:150px 1fr 1fr;
+    gap:clamp(20px,4vw,52px);
+    padding-block:40px;
+    border-top:1px solid var(--rule);
+    align-items:start;
+  }
+  .etapa:last-child{border-bottom:1px solid var(--rule)}
+  .momento{
+    display:flex;flex-direction:column;gap:8px;
+  }
+  .momento .fase{
+    font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-3);
+    display:flex;align-items:center;gap:9px;
+  }
+  .momento .folio{
+    font-family:var(--display);font-size:15px;font-style:italic;letter-spacing:.02em;
+    color:var(--accent);text-transform:none;font-weight:400;
+    border:1px solid var(--rule);width:30px;height:30px;flex:none;
+    display:grid;place-items:center;border-radius:50%;
+    transition:border-color .3s,background .3s,color .3s;
+  }
+  .etapa:hover .momento .folio{border-color:var(--accent);background:var(--accent);color:var(--ground)}
+  .momento .marco{
+    font-family:var(--display);font-size:23px;line-height:1.25;color:var(--accent);
+    font-style:italic;
+  }
+  .etapa h3{font-size:31px;line-height:1.16}
+  .etapa p{color:var(--ink-2);font-size:17px;line-height:1.7}
+  .etapa .entrega{
+    font-size:14px;color:var(--ink-3);margin-top:16px;
+    padding-top:16px;border-top:1px dashed var(--rule);
+  }
+  .etapa .entrega b{color:var(--ink-2);font-weight:600}
+  
+
+  /* ---------- campos de atuação ---------- */
+  .campos-sec{background:var(--surface);border-block:1px solid var(--rule)}
+  .campos{
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));
+    gap:1px;background:var(--rule-soft);
+    border:1px solid var(--rule-soft);
+  }
+  .campo{
+    background:var(--surface);
+    padding:40px 34px 42px;
+    transition:background .25s;
+    position:relative;
+  }
+  .campo::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.22,.61,.36,1);
+  }
+  .campo:hover{background:var(--ground)}
+  .campo:hover::before,.campo:focus-within::before{transform:scaleX(1)}
+  .campo .marca{
+    font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+    color:var(--accent);display:block;margin-bottom:12px;
+  }
+  .campo h3{font-size:27px;line-height:1.2;margin-bottom:14px}
+  .campo p{color:var(--ink-2);font-size:16.5px;line-height:1.7}
+
+  /* ---------- sobre ---------- */
+  .sobre-grid{
+    display:grid;grid-template-columns:.82fr 1.18fr;
+    gap:clamp(32px,5vw,70px);align-items:center;
+  }
+  .sobre-foto{position:relative}
+  .sobre-foto img{display:block;width:100%;height:auto;filter:saturate(.94)}
+  .sobre-foto::after{
+    content:"";position:absolute;inset:-14px 14px 14px -14px;
+    border:1px solid var(--accent);z-index:-1;
+  }
+  .sobre h2{font-size:clamp(34px,5vw,58px);line-height:1.07;margin-top:18px}
+  .sobre .assinatura{
+    font-family:var(--display);font-style:italic;font-size:32px;
+    color:var(--accent);margin-top:32px;
+  }
+  .sobre .corpo{margin-top:24px;display:grid;gap:20px;color:var(--ink-2);font-size:17px;line-height:1.75;max-width:60ch}
+  .registro{
+    margin-top:28px;padding-top:20px;border-top:1px solid var(--rule);
+    display:flex;flex-wrap:wrap;gap:30px;
+  }
+  .registro div{display:grid;gap:4px}
+  .registro dt{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  .registro dd{margin:0;font-family:var(--display);font-size:25px;color:var(--ink);font-variant-numeric:tabular-nums}
+  
+
+  /* ---------- quando chamar ---------- */
+  .quando{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,3.5vw,44px)}
+  .quando li{list-style:none;padding-left:22px;border-left:2px solid var(--accent);font-size:17px;line-height:1.7;color:var(--ink-2)}
+  .quando ul{display:grid;gap:26px;margin:0;padding:0}
+  .quando b{display:block;color:var(--ink);font-weight:600;font-size:18px;margin-bottom:6px}
+
+  /* ---------- cta final ---------- */
+  .fechamento{
+    background:var(--inverse-ground);color:var(--inverse-ink);
+  }
+  .fechamento .wrap{
+    padding-block:clamp(72px,9vw,130px);
+    display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);align-items:end;
+  }
+  .fechamento .eyebrow{color:var(--conhaque-claro)}
+  .fechamento h2{font-size:clamp(34px,5vw,62px);line-height:1.05;margin-top:18px;color:var(--inverse-ink)}
+  .fechamento p{margin-top:22px;color:#C3CBDA;max-width:52ch;font-size:17px;line-height:1.7}
+  .fechamento .acoes{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+  .btn-wa{background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0;padding:15px 26px;font-size:14.5px}
+  .btn-wa:hover{background:var(--conhaque-claro);border-color:var(--conhaque-claro);color:#1A1208}
+  .btn-ghost{border-color:#3A4659;color:var(--inverse-ink)}
+  .btn-ghost:hover{border-color:var(--conhaque-claro);color:var(--conhaque-claro)}
+  
+
+  /* ---------- rodapé ---------- */
+  footer{background:var(--inverse-ground);color:#A9B3C4;border-top:1px solid #2A3446}
+  .foot{
+    padding-block:34px;display:flex;flex-wrap:wrap;gap:24px;
+    justify-content:space-between;align-items:center;font-size:13px;
+  }
+  .foot a{color:#C9D1DE;text-decoration:none}
+  .foot a:hover{color:var(--conhaque-claro)}
+  .foot .dados{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
+  .foot .nome-rodape{font-family:var(--display);font-size:18px;color:var(--inverse-ink)}
+
+
   /* ====================================================================
      MOBILE / TABLET (<=1024px) — reconstruído
      Proporções calibradas para tela pequena: o hero ocupa a tela inteira
@@ -336,30 +498,30 @@
     }
 
     /* ---- seções: centralizadas e com respiro ---- */
-    .sec{padding-block:72px}
-    .sec-head{margin-bottom:40px;max-width:none;text-align:center}
+    .sec{padding-block:88px}
+    .sec-head{margin-bottom:52px;max-width:none;text-align:center}
     .sec-head p{margin-inline:auto;text-align:center}
     .sec-head h2{
-      font-size:clamp(30px,7.4vw,42px);
-      line-height:1.14;margin-top:16px;
+      font-size:clamp(34px,8.4vw,52px);
+      line-height:1.1;margin-top:18px;
     }
-    .sec-head p{font-size:16.5px;margin-top:16px;max-width:52ch}
-    .eyebrow{font-size:11px;letter-spacing:.2em}
+    .sec-head p{font-size:17px;line-height:1.75;margin-top:20px;max-width:52ch}
+    .eyebrow{font-size:12px;letter-spacing:.2em}
 
     /* ---- credenciais ---- */
     .credos-in{grid-template-columns:1fr;padding-block:8px}
     .credo{
-      padding:24px 0;border-left:0;
+      padding:30px 0;border-left:0;
       border-top:1px solid var(--rule-soft);text-align:center;
     }
     .credo:first-child{border-top:0}
-    .credo dd{font-size:23px;line-height:1.3}
-    .credo dd small{display:block;font-size:14px;margin-top:6px}
+    .credo dd{font-size:28px;line-height:1.3}
+    .credo dd small{display:block;font-size:15px;margin-top:8px}
 
     /* ---- etapas ---- */
     .etapa{
-      grid-template-columns:1fr;gap:14px;
-      padding-block:30px;text-align:center;
+      grid-template-columns:1fr;gap:16px;
+      padding-block:40px;text-align:center;
     }
     .momento{
       flex-direction:column;align-items:center;gap:12px;
@@ -374,24 +536,24 @@
       border:1px solid var(--rule);
       font-family:var(--display);font-style:italic;color:var(--accent);
     }
-    .momento .marco{font-size:19px}
-    .etapa h3{font-size:25px;line-height:1.2}
-    .etapa p{font-size:16.5px}
+    .momento .marco{font-size:22px}
+    .etapa h3{font-size:30px;line-height:1.18}
+    .etapa p{font-size:17px;line-height:1.75}
     .etapa .entrega{
-      font-size:14px;margin-top:14px;padding-top:14px;
+      font-size:14.5px;margin-top:18px;padding-top:18px;
       border-top:1px dashed var(--rule);
     }
 
     /* ---- áreas ---- */
     .campos{grid-template-columns:1fr;gap:1px}
-    .campo{padding:32px 24px;text-align:center}
+    .campo{padding:42px 26px;text-align:center}
     .campo .marca{
       display:block;margin-bottom:14px;
       font-size:10.5px;font-weight:700;letter-spacing:.16em;
       text-transform:uppercase;color:var(--accent);
     }
-    .campo h3{font-size:23px;margin-bottom:12px}
-    .campo p{font-size:16.5px}
+    .campo h3{font-size:27px;margin-bottom:14px}
+    .campo p{font-size:17px;line-height:1.75}
 
     /* ---- sobre ---- */
     .sobre-grid{grid-template-columns:1fr;gap:36px}
@@ -403,14 +565,14 @@
       object-fit:cover;object-position:50% 22%;
     }
     .sobre > .sobre-grid > div:last-child{text-align:center}
-    .sobre h2{font-size:clamp(30px,7.4vw,42px);margin-top:16px}
+    .sobre h2{font-size:clamp(34px,8.4vw,52px);margin-top:18px;line-height:1.1}
     .sobre .corpo{
-      display:grid;gap:18px;
-      font-size:16.5px;max-width:52ch;margin-inline:auto;text-align:left;
+      display:grid;gap:20px;
+      font-size:17px;line-height:1.75;max-width:52ch;margin-inline:auto;text-align:left;
     }
     .sobre .assinatura{
       font-family:var(--display);font-style:italic;
-      font-size:26px;margin-top:28px;color:var(--accent);
+      font-size:31px;margin-top:34px;color:var(--accent);
     }
     .registro{
       flex-direction:column;gap:22px;align-items:center;
@@ -421,7 +583,7 @@
       font-size:10.5px;font-weight:700;letter-spacing:.14em;
       text-transform:uppercase;color:var(--ink-3);
     }
-    .registro dd{font-family:var(--display);font-size:21px;color:var(--ink)}
+    .registro dd{font-family:var(--display);font-size:25px;color:var(--ink)}
 
     /* ---- quando chamar ---- */
     .quando{grid-template-columns:1fr;gap:20px}
@@ -429,18 +591,18 @@
     .quando ul{list-style:none;margin:0;padding:0}
     .quando li{
       list-style:none;
-      font-size:16.5px;text-align:left;line-height:1.6;
-      padding-left:18px;border-left:2px solid var(--accent);
+      font-size:17px;text-align:left;line-height:1.75;
+      padding-left:20px;border-left:2px solid var(--accent);
     }
-    .quando b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink);font-weight:600}
+    .quando b{display:block;font-size:18.5px;margin-bottom:7px;color:var(--ink);font-weight:600}
 
     /* ---- fechamento ---- */
     .fechamento .wrap{
-      grid-template-columns:1fr;gap:34px;
-      padding-block:72px;text-align:center;
+      grid-template-columns:1fr;gap:38px;
+      padding-block:88px;text-align:center;
     }
-    .fechamento h2{font-size:clamp(30px,7.4vw,42px);margin-top:16px}
-    .fechamento p{font-size:16.5px;margin-inline:auto}
+    .fechamento h2{font-size:clamp(34px,8.4vw,52px);margin-top:18px;line-height:1.1}
+    .fechamento p{font-size:17px;line-height:1.75;margin-inline:auto}
     .fechamento .acoes{width:100%;align-items:stretch;gap:14px}
     .fechamento .acoes .btn{
       width:100%;justify-content:center;
