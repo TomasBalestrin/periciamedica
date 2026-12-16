@@ -173,12 +173,17 @@
   .btn-line:hover{border-color:var(--accent);color:var(--accent)}
   .btn-sm{padding:9px 16px;font-size:12.5px}
 
-  /* ---------- hero ---------- */
-  .hero{padding-block:clamp(52px,7vw,96px) clamp(48px,6vw,84px)}
-  .hero-grid{
+  /* ---------- hero ----------
+     A figura é irmã do .hero-grid (e não filha), para que no mobile ela
+     possa cobrir o bloco inteiro em position:absolute. No desktop, é o
+     próprio .hero que faz as duas colunas. */
+  .hero{
+    padding-block:clamp(52px,7vw,96px) clamp(48px,6vw,84px);
     display:grid;grid-template-columns:1.08fr .92fr;
     gap:clamp(32px,5vw,72px);align-items:center;
   }
+  .hero > .portrait{order:2}
+  .hero-grid{order:1;display:block}
   .hero h1{
     font-size:clamp(38px,5.4vw,62px);
     line-height:1.06;
@@ -223,195 +228,247 @@
     margin-top:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--ink-3);font-weight:600;
   }
-  /* ---------- ESTREITO (<=1024px): o hero é um bloco único com a foto ao fundo
-     A figura é posicionada em absoluto cobrindo o bloco; o texto fica em
-     fluxo normal por cima. Posicionamento absoluto em vez de sobreposição
-     por grid, que depende de template herdado do desktop. */
+  /* ====================================================================
+     MOBILE / TABLET (<=1024px) — reconstruído
+     Proporções calibradas para tela pequena: o hero ocupa a tela inteira
+     com a foto ao fundo, títulos em vw, seções centralizadas e respiro
+     generoso. Mantém a paleta marfim/azul profundo/conhaque e as fontes
+     Cormorant Garamond + Manrope.
+     ==================================================================== */
   @media (max-width:1024px){
+
+    /* ---- base ---- */
+    body{font-size:17px;line-height:1.7}
+    .wrap{width:min(1180px,92vw);max-width:none;padding-inline:0;margin-inline:auto}
+    /* o hero é full-bleed: a largura de container não se aplica a ele */
+    .hero.wrap{width:100%;padding-inline:0}
+
+    /* ---- topo ---- */
+    .topbar-in{min-height:64px}
+    .brand{flex-direction:column;align-items:flex-start;gap:1px}
+    .brand .nome{font-size:19px}
+    .brand .crm{font-size:9.5px}
+    .btn-sm{padding:12px 18px;font-size:12.5px}
+
+    /* ---- HERO: foto ao fundo, tela cheia ---- */
     .hero{
-      padding:0;
       position:relative;
-      isolation:isolate;
-      min-height:calc(100svh - 62px);
-      display:flex;
+      min-height:100svh;
       overflow:hidden;
+      padding:0;
+      display:flex;
+      align-items:flex-end;
+      isolation:isolate;
     }
     .hero-grid{
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-end;
-      align-items:stretch;
-      min-height:inherit;
-      flex:1 1 auto;
+      display:block;
       grid-template-columns:none;
       gap:0;
       width:100%;
       position:relative;
       z-index:2;
     }
-    .hero{align-items:stretch}
-    /* a figura vira o fundo do bloco */
     .portrait{
       position:absolute;inset:0;z-index:0;
       max-width:none;width:100%;height:100%;margin:0;
     }
-    .portrait .moldura{height:100%;display:block}
+    .portrait .moldura{display:block;height:100%}
     .portrait .moldura::after{content:none}
     .portrait img{
+      position:absolute;inset:0;
       width:100%;height:100%;
       aspect-ratio:auto;
       object-fit:cover;
-      object-position:50% 22%;
-      filter:saturate(.92);
+      object-position:top center;
+      filter:saturate(.95);
     }
-    /* véu: transparente no topo, azul profundo embaixo, onde entra o texto */
     .portrait .moldura::before{
       content:"";position:absolute;inset:0;z-index:1;
-      background:linear-gradient(
-        to bottom,
-        rgba(22,32,47,.34) 0%,
-        rgba(22,32,47,.14) 22%,
-        rgba(22,32,47,.52) 46%,
-        rgba(22,32,47,.82) 64%,
-        rgba(22,32,47,.96) 82%,
+      background:linear-gradient(to bottom,
+        rgba(22,32,47,.28) 0%,
+        rgba(22,32,47,.42) 45%,
+        rgba(22,32,47,.86) 78%,
         #16202F 100%);
     }
     .portrait figcaption{display:none}
 
-    /* o texto assenta por cima, alinhado ao rodapé do bloco */
     .hero-texto{
       position:relative;z-index:2;
-      padding:0 var(--gutter) clamp(40px,8vh,64px);
-      padding-left:calc(var(--gutter) + 14px);
+      width:100%;max-width:680px;
+      padding:0 24px 64px 6vw;
+      text-align:left;
+      color:var(--marfim);
     }
     .hero-texto::before{
-      left:var(--gutter);top:auto;height:clamp(60px,12vh,96px);bottom:clamp(40px,8vh,64px);
+      left:calc(6vw - 14px);top:auto;
+      height:clamp(56px,10vh,88px);bottom:64px;
     }
-    /* sobre a foto, a tinta é clara nos dois temas */
-    .hero .eyebrow{color:#EBC8A8;font-size:11.5px;text-shadow:0 1px 10px rgba(16,24,36,.75)}
+    .hero .eyebrow{
+      color:var(--conhaque-claro);
+      font-size:11.5px;letter-spacing:.2em;
+      text-shadow:0 1px 10px rgba(16,24,36,.7);
+    }
     .hero h1{
-      color:#F6F1E9;
-      font-size:clamp(34px,7.2vw,54px);
-      max-width:18ch;margin-top:14px;
+      font-size:clamp(36px,8vw,64px);
+      line-height:1.08;
+      color:var(--marfim);
+      margin-top:16px;margin-bottom:18px;
+      max-width:none;
     }
     .hero h1 em{color:var(--conhaque-claro)}
     .hero .sub{
-      color:rgba(246,241,233,.86);
-      font-size:clamp(17px,3.2vw,22px);
-      margin-top:12px;max-width:34ch;
+      font-family:var(--body);
+      font-size:17px;line-height:1.7;
+      color:rgba(246,241,233,.76);
+      max-width:46ch;margin-top:0;margin-bottom:32px;
     }
-    /* a linha-resumo é longa demais para a capa: fica no bloco seguinte */
     .hero .lead{display:none}
-    .hero-cta{margin-top:22px;gap:10px}
+    .hero-cta{margin-top:0;gap:12px;flex-direction:column;align-items:flex-start}
     .hero-cta .btn{
-      flex:0 1 auto;justify-content:center;
-      padding:15px 22px;font-size:15px;
+      padding:18px 30px;font-size:12.5px;
+      text-transform:uppercase;letter-spacing:.1em;font-weight:600;
+      justify-content:center;width:100%;
     }
     .hero-cta .btn-solid{background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0}
     .hero-cta .btn-line{
-      border-color:rgba(246,241,233,.5);color:#F6F1E9;
-      background:rgba(22,32,47,.25);backdrop-filter:blur(4px);
+      border-color:rgba(246,241,233,.45);color:var(--marfim);
+      background:rgba(22,32,47,.3);backdrop-filter:blur(4px);
     }
-  }
 
-  /* ---------- RESPONSIVIDADE GERAL ----------
-     Abaixo de 760px a página inteira recalibra: tipografia maior em
-     relação à tela, alvos de toque de 44px+ e grades em coluna única. */
-  @media (max-width:1024px){
-    body{font-size:17px;line-height:1.62}
+    /* ---- seções: centralizadas e com respiro ---- */
+    .sec{padding-block:72px}
+    .sec-head{margin-bottom:40px;max-width:none;text-align:center}
+    .sec-head p{margin-inline:auto;text-align:center}
+    .sec-head h2{
+      font-size:clamp(30px,7.4vw,42px);
+      line-height:1.14;margin-top:16px;
+    }
+    .sec-head p{font-size:16.5px;margin-top:16px;max-width:52ch}
+    .eyebrow{font-size:11px;letter-spacing:.2em}
 
-    /* topo: marca em duas linhas, botão com alvo confortável */
-    .topbar-in{min-height:62px;gap:12px}
-    .brand{flex-direction:column;align-items:flex-start;gap:2px}
-    .brand .nome{font-size:19px}
-    .brand .crm{font-size:9.5px;letter-spacing:.12em}
-    .btn-sm{padding:11px 15px;font-size:13px}
+    /* ---- credenciais ---- */
+    .credos-in{grid-template-columns:1fr;padding-block:8px}
+    .credo{
+      padding:24px 0;border-left:0;
+      border-top:1px solid var(--rule-soft);text-align:center;
+    }
+    .credo:first-child{border-top:0}
+    .credo dd{font-size:23px;line-height:1.3}
+    .credo dd small{display:block;font-size:14px;margin-top:6px}
 
-    /* seções: respiro e títulos proporcionais à tela */
-    .sec{padding-block:clamp(46px,11vw,68px)}
-    .sec-head{margin-bottom:30px}
-    .sec-head h2{font-size:clamp(28px,7.6vw,36px);line-height:1.12}
-    .sec-head p{font-size:16px;margin-top:14px}
-    .eyebrow{font-size:11px;letter-spacing:.16em}
+    /* ---- etapas ---- */
+    .etapa{
+      grid-template-columns:1fr;gap:14px;
+      padding-block:30px;text-align:center;
+    }
+    .momento{
+      flex-direction:column;align-items:center;gap:12px;
+    }
+    .momento .fase{
+      display:flex;flex-direction:column;align-items:center;gap:8px;
+      font-size:10.5px;letter-spacing:.16em;
+    }
+    .momento .folio{
+      width:44px;height:44px;font-size:19px;
+      display:grid;place-items:center;border-radius:50%;
+      border:1px solid var(--rule);
+      font-family:var(--display);font-style:italic;color:var(--accent);
+    }
+    .momento .marco{font-size:19px}
+    .etapa h3{font-size:25px;line-height:1.2}
+    .etapa p{font-size:16.5px}
+    .etapa .entrega{
+      font-size:14px;margin-top:14px;padding-top:14px;
+      border-top:1px dashed var(--rule);
+    }
 
-    /* credenciais: uma coluna, com fio entre os itens */
-    .credos-in{grid-template-columns:1fr}
-    .credo{padding:20px 0;border-left:0;border-top:1px solid var(--rule-soft)}
-    .credo:first-child{border-top:0;padding-top:4px}
-    .credo dd{font-size:21px}
-    .credo dd small{font-size:13.5px}
+    /* ---- áreas ---- */
+    .campos{grid-template-columns:1fr;gap:1px}
+    .campo{padding:32px 24px;text-align:center}
+    .campo .marca{
+      display:block;margin-bottom:14px;
+      font-size:10.5px;font-weight:700;letter-spacing:.16em;
+      text-transform:uppercase;color:var(--accent);
+    }
+    .campo h3{font-size:23px;margin-bottom:12px}
+    .campo p{font-size:16.5px}
 
-    /* etapas: empilhadas, com o fólio e o marco na mesma linha */
-    .etapa{grid-template-columns:1fr;gap:10px;padding-block:24px}
-    .momento{flex-direction:row;align-items:center;gap:10px;flex-wrap:wrap}
-    .momento .marco{font-size:17px}
-    .etapa h3{font-size:23px;margin-top:2px}
-    .etapa p{font-size:15.5px}
-    .etapa .entrega{font-size:13.5px;margin-top:10px;padding-top:10px}
-
-    /* áreas: uma por linha, texto maior */
-    .campos{grid-template-columns:1fr}
-    .campo{padding:24px 20px 26px}
-    .campo h3{font-size:21px}
-    .campo p{font-size:15.5px}
-
-    /* sobre: foto acima do texto, sem moldura deslocada */
-    .sobre-grid{grid-template-columns:1fr;gap:28px}
-    .sobre-foto{max-width:none}
+    /* ---- sobre ---- */
+    .sobre-grid{grid-template-columns:1fr;gap:36px}
+    .sobre-foto{max-width:none;order:-1}
     .sobre-foto::after{content:none}
-    .sobre-foto img{aspect-ratio:4/3;object-fit:cover;object-position:50% 28%}
-    .sobre h2{font-size:clamp(28px,7.6vw,36px)}
-    .sobre .corpo{font-size:16px;gap:14px}
-    .sobre .assinatura{font-size:24px;margin-top:22px}
-    .registro{gap:20px;flex-direction:column}
-    .registro dd{font-size:19px}
-
-    /* quando chamar: coluna única */
-    .quando{grid-template-columns:1fr;gap:18px}
-    .quando ul{gap:16px}
-    .quando li{font-size:15.5px}
-
-    /* fechamento: botões largos */
-    .fechamento .wrap{grid-template-columns:1fr;gap:28px;padding-block:clamp(46px,11vw,68px)}
-    .fechamento h2{font-size:clamp(28px,7.6vw,38px)}
-    .fechamento p{font-size:16px}
-    .fechamento .acoes{width:100%}
-    .fechamento .acoes .btn{width:100%;justify-content:center;padding:16px 20px;font-size:15px}
-
-    /* rodapé: empilhado e legível */
-    .foot{flex-direction:column;align-items:flex-start;gap:14px;font-size:13.5px;padding-block:28px}
-    .foot .dados{flex-direction:column;align-items:flex-start;gap:8px}
-  }
-
-  /* tablet/landscape: a caixa é larga e a foto é um retrato 2:3, então o
-     rosto cairia sobre o texto. Desloca o enquadramento para a direita e
-     firma o véu desse lado, deixando a coluna de texto limpa à esquerda. */
-  @media (min-width:620px) and (max-width:1024px){
-    .hero{min-height:min(calc(100svh - 62px),780px)}
-    .portrait img{object-position:72% 6%}
-    .portrait .moldura::before{
-      background:
-        linear-gradient(to right,
-          rgba(22,32,47,.86) 0%,
-          rgba(22,32,47,.62) 38%,
-          rgba(22,32,47,.18) 72%,
-          rgba(22,32,47,.10) 100%),
-        linear-gradient(to bottom,
-          rgba(22,32,47,.30) 0%,
-          rgba(22,32,47,.16) 30%,
-          rgba(22,32,47,.55) 62%,
-          rgba(22,32,47,.88) 84%,
-          #16202F 100%);
+    .sobre-foto img{
+      width:100%;height:auto;
+      aspect-ratio:4/3;
+      object-fit:cover;object-position:50% 22%;
     }
-    .hero h1{font-size:clamp(38px,5.2vw,48px);max-width:17ch}
-    .hero .sub{max-width:38ch}
+    .sobre > .sobre-grid > div:last-child{text-align:center}
+    .sobre h2{font-size:clamp(30px,7.4vw,42px);margin-top:16px}
+    .sobre .corpo{
+      display:grid;gap:18px;
+      font-size:16.5px;max-width:52ch;margin-inline:auto;text-align:left;
+    }
+    .sobre .assinatura{
+      font-family:var(--display);font-style:italic;
+      font-size:26px;margin-top:28px;color:var(--accent);
+    }
+    .registro{
+      flex-direction:column;gap:22px;align-items:center;
+      margin-top:30px;padding-top:24px;
+    }
+    .registro div{text-align:center;display:grid;gap:4px}
+    .registro dt{
+      font-size:10.5px;font-weight:700;letter-spacing:.14em;
+      text-transform:uppercase;color:var(--ink-3);
+    }
+    .registro dd{font-family:var(--display);font-size:21px;color:var(--ink)}
+
+    /* ---- quando chamar ---- */
+    .quando{grid-template-columns:1fr;gap:20px}
+    .quando ul{display:grid;gap:26px}
+    .quando ul{list-style:none;margin:0;padding:0}
+    .quando li{
+      list-style:none;
+      font-size:16.5px;text-align:left;line-height:1.6;
+      padding-left:18px;border-left:2px solid var(--accent);
+    }
+    .quando b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink);font-weight:600}
+
+    /* ---- fechamento ---- */
+    .fechamento .wrap{
+      grid-template-columns:1fr;gap:34px;
+      padding-block:72px;text-align:center;
+    }
+    .fechamento h2{font-size:clamp(30px,7.4vw,42px);margin-top:16px}
+    .fechamento p{font-size:16.5px;margin-inline:auto}
+    .fechamento .acoes{width:100%;align-items:stretch;gap:14px}
+    .fechamento .acoes .btn{
+      width:100%;justify-content:center;
+      padding:18px 26px;font-size:12.5px;
+      text-transform:uppercase;letter-spacing:.1em;font-weight:600;
+    }
+    .fechamento .acoes .btn-wa{
+      background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0;
+    }
+    .fechamento .acoes .btn-ghost{
+      border-color:rgba(246,241,233,.4);color:var(--inverse-ink);background:transparent;
+    }
+
+    /* ---- rodapé ---- */
+    .foot{
+      flex-direction:column;align-items:center;text-align:center;
+      gap:16px;font-size:13.5px;padding-block:34px;
+    }
+    .foot .dados{flex-direction:column;align-items:center;gap:10px}
   }
 
-  /* telas bem estreitas */
+  /* telas estreitas: o título respira melhor com vw um pouco menor */
   @media (max-width:380px){
-    .hero-cta{flex-direction:column}
-    .hero-cta .btn{width:100%}
-    .momento .marco{font-size:16px}
+    .hero-texto{padding:0 20px 52px 20px}
+    .hero-texto::before{left:6px;bottom:52px}
+    .hero h1{font-size:clamp(32px,8.6vw,40px)}
+    .hero .sub{font-size:16px;margin-bottom:26px}
+    .momento .marco{font-size:17px}
   }
 
   /* ---------- carregamento orquestrado ----------
@@ -474,6 +531,10 @@
 
   <!-- HERO -->
   <section class="hero wrap">
+    <figure class="portrait" style="margin:0">
+      <span class="moldura"><img src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, sentada em seu consultório" width="1000" height="1500"></span>
+      <figcaption>Dra. Danielle Crespo &middot; Médica &middot; CRM-MS 16.924</figcaption>
+    </figure>
     <div class="hero-grid">
       <div class="hero-texto">
         <p class="eyebrow">Assistência técnica médica &middot; Perícias</p>
@@ -492,10 +553,6 @@
           <a class="btn btn-line" href="#atuacao">Ver como atuo</a>
         </div>
       </div>
-      <figure class="portrait" style="margin:0">
-        <span class="moldura"><img src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, sentada em seu consultório" width="1000" height="1500"></span>
-        <figcaption>Dra. Danielle Crespo &middot; Médica &middot; CRM-MS 16.924</figcaption>
-      </figure>
     </div>
   </section>
 
