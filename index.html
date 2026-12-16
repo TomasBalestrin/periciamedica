@@ -73,6 +73,7 @@
 
   body{
     margin:0;
+    overflow-x:hidden;
     background:var(--ground);
     color:var(--ink);
     font-family:var(--body);
@@ -192,6 +193,26 @@
     .hero-grid{grid-template-columns:1fr}
     .portrait{max-width:420px}
     .portrait::after{inset:10px -10px -10px 10px}
+  }
+
+  /* celular: a foto do hero sangra de borda a borda */
+  @media (max-width:760px){
+    .hero{padding-top:28px;padding-bottom:0;padding-inline:0}
+    .hero > .hero-grid > div:first-child{padding-inline:var(--gutter)}
+    .hero-grid{gap:34px}
+    .portrait{max-width:none;width:auto}
+    .portrait::after{content:none}
+    .portrait img{
+      width:100%;
+      aspect-ratio:4/5;
+      object-fit:cover;
+      object-position:50% 22%;
+    }
+    .portrait figcaption{
+      margin-top:0;
+      padding:14px var(--gutter) 0;
+      text-align:center;
+    }
   }
 
   /* ---------- faixa de credenciais ---------- */
