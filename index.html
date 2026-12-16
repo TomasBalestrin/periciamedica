@@ -23,6 +23,10 @@
     --inverse-ground:#16202F;
     --inverse-ink:#F6F1E9;
     --shadow:rgba(29,42,67,.10);
+    --grao:.085;
+    --btn-bg:var(--azul);
+    --btn-fg:var(--marfim);
+    --btn-hover-fg:#FFF9F1;
 
     --display:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
     --body:"Manrope","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -46,6 +50,10 @@
       --inverse-ground:#0D131D;
       --inverse-ink:#F6F1E9;
       --shadow:rgba(0,0,0,.45);
+      --grao:.025;
+      --btn-bg:#E8DFCF;
+      --btn-fg:#16202F;
+      --btn-hover-fg:#17120C;
     }
   }
   :root[data-theme="dark"]{
@@ -62,6 +70,10 @@
     --inverse-ground:#0D131D;
     --inverse-ink:#F6F1E9;
     --shadow:rgba(0,0,0,.45);
+    --grao:.025;
+    --btn-bg:#E8DFCF;
+    --btn-fg:#16202F;
+    --btn-hover-fg:#17120C;
   }
 
   *{box-sizing:border-box}
@@ -80,7 +92,19 @@
     font-size:16px;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
+    position:relative;
   }
+
+  /* grão de papel: textura sutil sobre o marfim, sem alterar a cor */
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;
+    pointer-events:none;
+    opacity:var(--grao);
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  }
+  body > *{position:relative;z-index:1}
 
   .wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
 
@@ -143,16 +167,11 @@
     transition:background .22s,color .22s,border-color .22s,transform .22s;
   }
   .btn svg{width:15px;height:15px;flex:none}
-  .btn-solid{background:var(--azul);color:var(--marfim);border-color:var(--azul)}
-  .btn-solid:hover{background:var(--conhaque);border-color:var(--conhaque);color:#FFF9F1}
+  .btn-solid{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
+  .btn-solid:hover{background:var(--accent);border-color:var(--accent);color:var(--btn-hover-fg)}
   .btn-line{border-color:var(--rule);color:var(--ink)}
   .btn-line:hover{border-color:var(--accent);color:var(--accent)}
   .btn-sm{padding:9px 16px;font-size:12.5px}
-  :root[data-theme="dark"] .btn-solid,
-  :root:not([data-theme="light"]) .btn-solid{color:#101723}
-  @media (prefers-color-scheme:light){
-    :root:not([data-theme="dark"]) .btn-solid{color:var(--marfim)}
-  }
 
   /* ---------- hero ---------- */
   .hero{padding-block:clamp(52px,7vw,96px) clamp(48px,6vw,84px)}
@@ -161,11 +180,19 @@
     gap:clamp(32px,5vw,72px);align-items:center;
   }
   .hero h1{
-    font-size:clamp(40px,6.4vw,72px);
-    line-height:1.02;
+    font-size:clamp(38px,5.4vw,62px);
+    line-height:1.06;
     margin-top:18px;
+    max-width:15ch;
+    hyphens:none;
   }
   .hero h1 em{font-style:italic;color:var(--accent)}
+  /* margem de pauta: fio conhaque rente à coluna de texto, como numa peça */
+  .hero-texto{position:relative;padding-left:clamp(18px,2.4vw,30px)}
+  .hero-texto::before{
+    content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(to bottom,var(--accent),color-mix(in srgb,var(--accent) 10%,transparent));
+  }
   .hero .sub{
     font-family:var(--display);font-size:clamp(19px,2.2vw,24px);
     line-height:1.4;color:var(--ink-2);margin-top:16px;max-width:30ch;
@@ -181,27 +208,39 @@
     display:block;width:100%;height:auto;
     filter:saturate(.94);
   }
-  .portrait::after{
-    content:"";position:absolute;inset:14px -14px -14px 14px;
-    border:1px solid var(--accent);z-index:-1;
+  /* a moldura acompanha a foto, deslocada para fora pela direita e abaixo;
+     fica ACIMA da imagem (sem z-index negativo, que a esconderia sob ela) */
+  /* moldura: cópia exata da caixa da imagem, deslocada por transform.
+     inset:0 garante que ela nunca exceda a foto, independentemente de
+     line-height, baseline do inline ou do clip-path da animação. */
+  .portrait .moldura{position:relative;display:block;font-size:0;line-height:0}
+  .portrait .moldura::after{
+    content:"";position:absolute;inset:0;
+    border:1px solid var(--accent);pointer-events:none;
+    transform:translate(16px,16px);
   }
   .portrait figcaption{
-    margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    margin-top:20px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;
     color:var(--ink-3);font-weight:600;
   }
   @media (max-width:900px){
     .hero-grid{grid-template-columns:1fr}
     .portrait{max-width:420px}
-    .portrait::after{inset:10px -10px -10px 10px}
+    .portrait .moldura::after{transform:translate(12px,12px)}
   }
 
   /* celular: a foto do hero sangra de borda a borda */
   @media (max-width:760px){
     .hero{padding-top:28px;padding-bottom:0;padding-inline:0}
-    .hero > .hero-grid > div:first-child{padding-inline:var(--gutter)}
+    /* no mobile a pauta recua junto com o texto, encostando na margem */
+    .hero > .hero-grid > .hero-texto{
+      padding-left:calc(var(--gutter) + 14px);
+      padding-right:var(--gutter);
+    }
+    .hero-texto::before{left:var(--gutter)}
     .hero-grid{gap:34px}
     .portrait{max-width:none;width:auto}
-    .portrait::after{content:none}
+    .portrait .moldura::after{content:none}
     .portrait img{
       width:100%;
       aspect-ratio:4/5;
@@ -269,7 +308,16 @@
   .momento .fase{
     font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
     color:var(--ink-3);
+    display:flex;align-items:center;gap:9px;
   }
+  .momento .folio{
+    font-family:var(--display);font-size:15px;font-style:italic;letter-spacing:.02em;
+    color:var(--accent);text-transform:none;font-weight:400;
+    border:1px solid var(--rule);width:30px;height:30px;flex:none;
+    display:grid;place-items:center;border-radius:50%;
+    transition:border-color .3s,background .3s,color .3s;
+  }
+  .etapa:hover .momento .folio{border-color:var(--accent);background:var(--accent);color:var(--ground)}
   .momento .marco{
     font-family:var(--display);font-size:19px;line-height:1.25;color:var(--accent);
     font-style:italic;
@@ -297,8 +345,15 @@
     background:var(--surface);
     padding:30px 28px 32px;
     transition:background .25s;
+    position:relative;
+  }
+  .campo::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .4s cubic-bezier(.22,.61,.36,1);
   }
   .campo:hover{background:var(--ground)}
+  .campo:hover::before,.campo:focus-within::before{transform:scaleX(1)}
   .campo .marca{
     font-size:10.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
     color:var(--accent);display:block;margin-bottom:12px;
@@ -371,12 +426,38 @@
   .foot .dados{display:flex;flex-wrap:wrap;gap:22px;align-items:center}
   .foot .nome-rodape{font-family:var(--display);font-size:18px;color:var(--inverse-ink)}
 
-  /* entrada suave a partir de estado visível */
-  @keyframes sobe{from{opacity:.4;transform:translateY(8px)}to{opacity:1;transform:none}}
-  .hero h1,.hero .sub,.hero .lead,.hero-cta{animation:sobe .7s ease-out both}
-  .hero .sub{animation-delay:.07s}
-  .hero .lead{animation-delay:.14s}
-  .hero-cta{animation-delay:.2s}
+  /* ---------- carregamento orquestrado ----------
+     Tudo parte de um estado VISÍVEL (opacity:.001 nunca é usado como
+     repouso): a animação só adianta o assentamento, nunca esconde texto. */
+  @keyframes sobe{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes risca{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  @keyframes assenta{from{opacity:.55;transform:scale(1.012)}to{opacity:1;transform:none}}
+
+  .hero .eyebrow,.hero h1,.hero .sub,.hero .lead,.hero-cta{animation:sobe .75s cubic-bezier(.22,.61,.36,1) both}
+  .hero h1{animation-delay:.06s}
+  .hero .sub{animation-delay:.14s}
+  .hero .lead{animation-delay:.22s}
+  .hero-cta{animation-delay:.3s}
+  .hero-texto::before{transform-origin:top;animation:risca .9s cubic-bezier(.22,.61,.36,1) .1s both}
+  .portrait img{animation:assenta .9s cubic-bezier(.22,.61,.36,1) .12s both}
+
+  /* a moldura conhaque se desenha depois da foto assentar */
+  .portrait .moldura::after{transform-origin:left top;animation:sobe .8s ease-out .5s both}
+
+  /* assinatura: sublinhado que se escreve ao entrar na seção */
+  .sobre .assinatura{position:relative;display:inline-block}
+  .sobre .assinatura::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform 1.1s cubic-bezier(.22,.61,.36,1);
+  }
+  .sobre .assinatura.escrita::after{transform:scaleX(1)}
+
+  @media (prefers-reduced-motion:reduce){
+    .hero .eyebrow,.hero h1,.hero .sub,.hero .lead,.hero-cta,
+    .hero-texto::before,.portrait img,.portrait .moldura::after{animation:none}
+    .sobre .assinatura::after{transform:scaleX(1);transition:none}
+  }
 </style>
 
 <a class="skip" href="#conteudo">Ir para o conteúdo principal</a>
@@ -406,9 +487,9 @@
   <!-- HERO -->
   <section class="hero wrap">
     <div class="hero-grid">
-      <div>
+      <div class="hero-texto">
         <p class="eyebrow">Assistência técnica médica &middot; Perícias</p>
-        <h1>A perícia decide o processo.<br><em>Alguém precisa lê-la com olhos médicos.</em></h1>
+        <h1>A perícia decide o processo.<br><em>Alguém precisa <span style="white-space:nowrap">lê-la</span> com olhos médicos.</em></h1>
         <p class="sub">Assistência técnica em perícia médica para advogados, escritórios, empresas e particulares.</p>
         <p class="lead">
           Análise de documentação médica, elaboração de quesitos, acompanhamento do ato pericial
@@ -424,7 +505,7 @@
         </div>
       </div>
       <figure class="portrait" style="margin:0">
-        <img src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, sentada em seu consultório" width="1000" height="1500">
+        <span class="moldura"><img src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, sentada em seu consultório" width="1000" height="1500"></span>
         <figcaption>Dra. Danielle Crespo &middot; Médica &middot; CRM-MS 16.924</figcaption>
       </figure>
     </div>
@@ -467,7 +548,7 @@
     <div class="rito">
       <article class="etapa">
         <div class="momento">
-          <span class="fase">Etapa 1</span>
+          <span class="fase"><span class="folio" aria-hidden="true">I</span>Etapa 1</span>
           <span class="marco">Ainda não ajuizado</span>
         </div>
         <div>
@@ -481,7 +562,7 @@
 
       <article class="etapa">
         <div class="momento">
-          <span class="fase">Etapa 2</span>
+          <span class="fase"><span class="folio" aria-hidden="true">II</span>Etapa 2</span>
           <span class="marco">Perícia designada</span>
         </div>
         <div>
@@ -495,7 +576,7 @@
 
       <article class="etapa">
         <div class="momento">
-          <span class="fase">Etapa 3</span>
+          <span class="fase"><span class="folio" aria-hidden="true">III</span>Etapa 3</span>
           <span class="marco">Ato pericial marcado</span>
         </div>
         <div>
@@ -509,7 +590,7 @@
 
       <article class="etapa">
         <div class="momento">
-          <span class="fase">Etapa 4</span>
+          <span class="fase"><span class="folio" aria-hidden="true">IV</span>Etapa 4</span>
           <span class="marco">Laudo já juntado</span>
         </div>
         <div>
@@ -523,7 +604,7 @@
 
       <article class="etapa">
         <div class="momento">
-          <span class="fase">Etapa 5</span>
+          <span class="fase"><span class="folio" aria-hidden="true">V</span>Etapa 5</span>
           <span class="marco">Audiência marcada</span>
         </div>
         <div>
@@ -678,6 +759,22 @@
     </div>
   </section>
 </main>
+
+<script>
+  // A assinatura sublinha-se quando entra em tela. Sem JS ou sem suporte,
+  // a classe é aplicada de imediato — o traço nunca fica faltando.
+  (function(){
+    var a=document.querySelector('.sobre .assinatura');
+    if(!a) return;
+    if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){
+      a.classList.add('escrita');return;
+    }
+    var io=new IntersectionObserver(function(e){
+      e.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('escrita'); io.unobserve(x.target);} });
+    },{threshold:.6});
+    io.observe(a);
+  })();
+</script>
 
 <footer>
   <div class="wrap foot">
