@@ -1,1103 +1,875 @@
 <title>Dra. Danielle Crespo</title>
+<meta name="description" content="Assistência técnica médica e perícias. Dra. Danielle Crespo, CRM-MS 16.924. Análise de documentos, quesitos, acompanhamento pericial e parecer técnico.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Manrope:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap">
+
 <style>
-  /* ====================================================================
-     ARQUITETURA MOBILE-FIRST
-     O CSS base é o do celular. O desktop entra por @media (min-width:…),
-     acrescentando só o que muda: colunas, nav e respiro. Quase toda a
-     tipografia usa clamp() e serve as duas telas sem duplicação.
-     Paleta marfim / azul profundo / conhaque; Cormorant + Manrope.
-     ==================================================================== */
+/* ====================================================================
+   Dra. Danielle Crespo — assistência técnica médica
+   Estrutura mobile-first: o CSS base é o do celular; o desktop entra
+   por @media (min-width:…). Paleta marfim / azul profundo / conhaque.
+   ==================================================================== */
 
-  :root{
-    --marfim:#F6F1E9;
-    --pergaminho:#EDE5D8;
-    --azul:#1D2A43;
-    --azul-claro:#4A5A78;
-    --conhaque:#A86C49;
-    --conhaque-claro:#C08A64;
+:root{
+  --marfim:#F6F1E9;
+  --azul:#1D2A43;
+  --conhaque:#A86C49;
 
-    --ground:var(--marfim);
-    --surface:#FBF8F2;
-    --ink:var(--azul);
-    --ink-2:var(--azul-claro);
-    --ink-3:#7A86A0;
-    --accent:var(--conhaque);
-    --rule:#DCD1BF;
-    --rule-soft:#E6DDCF;
-    --escuro:#16202F;
-    --claro:#F6F1E9;
-    --grao:.075;
-    --btn-bg:var(--azul);
-    --btn-fg:var(--marfim);
+  --claro:var(--marfim);
+  --escuro:var(--azul);
+  --escuro-soft:#24334F;
+  --acento:var(--conhaque);
+  --acento-claro:#C68A63;
+  --tinta:var(--azul);
+  --tinta-2:#4A5A78;
+  --cinza:#7A86A0;
+  --bg-claro:#EFE8DC;
+  --hair:rgba(246,241,233,.16);
+  --hair-escuro:rgba(29,42,67,.14);
 
-    --display:"Cormorant Garamond","Iowan Old Style",Georgia,"Times New Roman",serif;
-    --body:"Manrope","Helvetica Neue",Helvetica,Arial,sans-serif;
-  }
+  --display:"Cormorant Garamond","Iowan Old Style",Georgia,serif;
+  --body:"Manrope","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
 
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]){
-      --ground:#131A27; --surface:#19212F;
-      --ink:#F2EADC; --ink-2:#BFC7D6; --ink-3:#8E99AC;
-      --accent:#D09366; --conhaque-claro:#E0AB83;
-      --rule:#2C3647; --rule-soft:#232C3C;
-      --escuro:#0D131D; --grao:.022;
-      --btn-bg:#E8DFCF; --btn-fg:#16202F;
-    }
-  }
-  :root[data-theme="dark"]{
-    --ground:#131A27; --surface:#19212F;
-    --ink:#F2EADC; --ink-2:#BFC7D6; --ink-3:#8E99AC;
-    --accent:#D09366; --conhaque-claro:#E0AB83;
-    --rule:#2C3647; --rule-soft:#232C3C;
-    --escuro:#0D131D; --grao:.022;
-    --btn-bg:#E8DFCF; --btn-fg:#16202F;
-  }
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}
 
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
-  }
+body{
+  font-family:var(--body);
+  font-weight:400;
+  font-size:17px;
+  line-height:1.7;
+  color:var(--tinta);
+  background:var(--claro);
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
 
-  body{
-    margin:0;
-    overflow-x:hidden;
-    background:var(--ground);
-    color:var(--ink);
-    font-family:var(--body);
-    font-weight:400;
-    font-size:18px;
-    line-height:1.68;
-    -webkit-font-smoothing:antialiased;
-    position:relative;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-    opacity:var(--grao);mix-blend-mode:multiply;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
-  }
-  body > *{position:relative;z-index:1}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
 
-  img{display:block;max-width:100%}
-  a{text-decoration:none;color:inherit}
-  p{margin:0}
-  h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;letter-spacing:-.01em;text-wrap:balance}
+:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
 
-  a:focus-visible,button:focus-visible,summary:focus-visible{
-    outline:2px solid var(--accent);outline-offset:3px;border-radius:2px;
-  }
-  .skip{
-    position:absolute;left:-9999px;top:0;z-index:60;
-    background:var(--azul);color:var(--marfim);padding:10px 16px;
-  }
-  .skip:focus{left:12px;top:12px}
+.skip{
+  position:absolute;left:-9999px;top:0;z-index:200;
+  background:var(--escuro);color:var(--claro);padding:12px 18px;
+}
+.skip:focus{left:12px;top:12px}
 
-  /* ---------- container e seções ---------- */
-  .wrap{width:min(1180px,92vw);margin-inline:auto}
-  section{padding:76px 0}
-  @media (min-width:768px){
-    section{padding:130px 0}
-  }
+section{text-align:center;padding:76px 0}
+@media (min-width:768px){
+  section{padding:130px 0}
+}
 
-  /* ---------- eyebrow ---------- */
-  .eyebrow{
-    font-family:var(--body);
-    font-size:13px;font-weight:600;
-    text-transform:uppercase;letter-spacing:.18em;
-    color:var(--accent);
-    display:inline-flex;align-items:center;gap:14px;
-    margin:0 0 18px;
-  }
-  .eyebrow::before{
-    content:"";width:38px;height:1px;background:var(--accent);flex:none;
-  }
+.container{width:min(1180px,92vw);margin:0 auto}
 
-  /* ---------- topo ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:40;
-    background:color-mix(in srgb,var(--ground) 94%,transparent);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--rule-soft);
-  }
-  .topbar-in{
-    display:flex;align-items:center;justify-content:space-between;gap:16px;
-    min-height:66px;
-  }
-  .brand{display:flex;flex-direction:column;gap:2px}
-  .brand .nome{font-family:var(--display);font-size:20px;line-height:1.1}
-  .brand .crm{
-    font-size:10px;font-weight:600;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-3);
-  }
-  .nav{display:none;align-items:center;gap:28px}
-  .nav a{
-    font-size:14px;font-weight:500;color:var(--ink-2);
-    padding-block:4px;border-bottom:1px solid transparent;
-    transition:color .2s,border-color .2s;
-  }
-  .nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
-  @media (min-width:1024px){
-    .nav{display:flex}
-  }
-  @media (min-width:600px){
-    .brand{flex-direction:row;align-items:baseline;gap:10px}
-    .brand .nome{font-size:21px}
-  }
+/* ---------- EYEBROW ---------- */
+.eyebrow{
+  font-family:var(--body);
+  font-size:12px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.18em;
+  color:var(--acento);
+  display:inline-flex;align-items:center;gap:14px;
+  margin-bottom:20px;
+}
+.eyebrow::before{content:"";width:38px;height:1px;background:var(--acento)}
 
-  /* ---------- botões ---------- */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:10px;
-    font-family:var(--body);
-    font-size:14px;font-weight:600;
-    text-transform:uppercase;letter-spacing:.1em;
-    padding:21px 28px;
-    border:1px solid transparent;border-radius:2px;
-    transition:background .25s,color .25s,border-color .25s;
-  }
-  .btn svg{width:17px;height:17px;flex:none}
-  .btn-solid{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
-  .btn-solid:hover{background:var(--accent);border-color:var(--accent);color:#FFF8F0}
-  .btn-line{border-color:var(--rule);color:var(--ink)}
-  .btn-line:hover{border-color:var(--accent);color:var(--accent)}
-  /* botão compacto do cabeçalho */
-  .btn-sm{padding:12px 18px;font-size:11.5px;letter-spacing:.09em}
+/* ---------- BOTÃO ---------- */
+.btn-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:var(--acento);color:#FFF8F0;
+  border:1px solid var(--acento);border-radius:2px;
+  padding:19px 30px;
+  text-transform:uppercase;
+  font-family:var(--body);font-size:13px;font-weight:600;letter-spacing:.1em;
+  transition:background .25s,color .25s;
+}
+.btn-cta:hover{background:transparent;color:var(--acento)}
+.btn-cta svg{width:18px;height:18px;flex:none}
 
-  /* ====================  HERO  ==================== */
-  .hero{
-    position:relative;
-    min-height:100svh;
-    overflow:hidden;
-    padding:0;
-    display:flex;
-    align-items:flex-end;
-    isolation:isolate;
-  }
-  .portrait{
-    position:absolute;inset:0;z-index:0;margin:0;
-    width:100%;height:100%;
-  }
-  .portrait .moldura{display:block;height:100%}
-  .portrait img{
-    position:absolute;inset:0;
-    width:100%;height:100%;
-    object-fit:cover;
-    object-position:50% 3%;
-    filter:saturate(.95);
-  }
-  .portrait .moldura::before{
-    content:"";position:absolute;inset:0;z-index:1;
-    background:linear-gradient(to bottom,
-      rgba(22,32,47,.20) 0%,
-      rgba(22,32,47,.30) 22%,
-      rgba(22,32,47,.66) 44%,
-      rgba(22,32,47,.90) 66%,
-      var(--escuro) 86%);
-  }
-  .portrait figcaption{display:none}
+/* ---------- CABEÇALHO ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:90;
+  padding:18px 0;
+  background:linear-gradient(to bottom,rgba(29,42,67,.6),transparent);
+  transition:background .3s,box-shadow .3s,padding .3s;
+}
+header.scrolled{
+  background:var(--claro);
+  box-shadow:0 1px 16px rgba(29,42,67,.1);
+  padding:12px 0;
+}
+.header-inner{
+  width:min(1180px,92vw);margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.logo{display:flex;flex-direction:column;gap:1px;line-height:1.15}
+.logo .nome{
+  font-family:var(--display);font-size:21px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:#fff;
+  transition:color .3s;
+}
+.logo .cargo{
+  font-family:var(--body);font-size:9.5px;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);transition:color .3s;
+}
+header.scrolled .logo .nome{color:var(--escuro)}
+header.scrolled .logo .cargo{color:var(--cinza)}
 
-  .hero-grid{width:100%;position:relative;z-index:2}
-  .hero-texto{
-    width:100%;max-width:680px;
-    padding:0 24px 64px 6vw;
-    color:var(--claro);
-  }
-  .hero .eyebrow{
-    color:var(--conhaque-claro);
-    text-shadow:0 1px 3px rgba(16,24,36,.9);
-  }
-  .hero .eyebrow::before{background:var(--conhaque-claro)}
-  .hero h1{
-    font-size:clamp(42px,12.4vw,74px);
-    line-height:1.08;
-    color:var(--claro);
-    margin-bottom:20px;
-  }
-  .hero h1 em{font-style:italic;color:var(--conhaque-claro)}
-  .hero .sub{
-    font-size:clamp(18px,5.4vw,21px);
-    line-height:1.7;
-    color:rgba(246,241,233,.76);
-    max-width:46ch;
-    margin-bottom:36px;
-  }
-  .hero .lead{display:none}
-  .hero-cta{display:flex;flex-direction:column;gap:12px}
-  .hero-cta .btn{width:100%}
-  .hero-cta .btn-solid{background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0}
-  .hero-cta .btn-line{
-    border-color:rgba(246,241,233,.45);color:var(--claro);
-    background:rgba(22,32,47,.28);backdrop-filter:blur(4px);
-  }
-  @media (min-width:600px){
-    .hero-cta{flex-direction:row;flex-wrap:wrap}
-    .hero-cta .btn{width:auto}
-  }
-  /* no desktop o hero vira duas colunas, com a foto à direita */
-  @media (min-width:1024px){
-    .hero{
-      min-height:0;
-      display:grid;grid-template-columns:1.05fr .95fr;
-      gap:clamp(32px,5vw,72px);align-items:center;
-      padding:clamp(60px,7vw,100px) 0 clamp(56px,6vw,90px);
-      width:min(1180px,92vw);margin-inline:auto;
-      overflow:visible;
-    }
-    .portrait{
-      position:relative;inset:auto;order:2;
-      height:auto;align-self:center;
-    }
-    .portrait img{position:relative;height:auto;object-position:center}
-    .portrait .moldura{height:auto;font-size:0;line-height:0;position:relative}
-    .portrait .moldura::before{content:none}
-    .portrait .moldura::after{
-      content:"";position:absolute;inset:0;
-      border:1px solid var(--accent);pointer-events:none;
-      transform:translate(16px,16px);
-    }
-    .portrait figcaption{
-      display:block;margin-top:22px;
-      font-size:12px;letter-spacing:.1em;text-transform:uppercase;
-      color:var(--ink-3);font-weight:600;
-    }
-    .hero-grid{order:1}
-    .hero-texto{
-      max-width:none;padding:0 0 0 30px;color:var(--ink);
-      position:relative;
-    }
-    .hero-texto::before{
-      content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;
-      background:linear-gradient(to bottom,var(--accent),color-mix(in srgb,var(--accent) 10%,transparent));
-    }
-    .hero .eyebrow{color:var(--accent);text-shadow:none}
-    .hero .eyebrow::before{background:var(--accent)}
-    .hero h1{color:var(--ink);font-size:clamp(44px,5.2vw,70px);max-width:15ch}
-    .hero h1 em{color:var(--accent)}
-    .hero .sub{
-      font-family:var(--display);
-      font-size:clamp(22px,2.4vw,28px);line-height:1.4;
-      color:var(--ink-2);max-width:32ch;margin-bottom:26px;
-    }
-    .hero .lead{
-      display:block;color:var(--ink-2);font-size:17px;line-height:1.7;
-      max-width:58ch;margin-bottom:30px;
-      padding-top:24px;border-top:1px solid var(--rule);
-    }
-    .hero-cta .btn-solid{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
-    .hero-cta .btn-line{
-      border-color:var(--rule);color:var(--ink);background:transparent;backdrop-filter:none;
-    }
-  }
+nav{display:none;gap:34px}
+nav a{
+  font-family:var(--body);font-size:13px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.12em;
+  color:#fff;padding-block:4px;
+  border-bottom:1px solid transparent;
+  transition:color .25s,border-color .25s;
+}
+nav a:hover{color:var(--acento-claro);border-bottom-color:var(--acento-claro)}
+header.scrolled nav a{color:var(--tinta-2)}
+header.scrolled nav a:hover{color:var(--acento)}
+@media (min-width:1024px){nav{display:flex}}
 
-  /* ====================  CABEÇALHO DE SEÇÃO  ==================== */
-  .sec-head{text-align:center;margin-bottom:48px}
-  .sec-head h2{
-    font-size:clamp(34px,11.5vw,56px);
-    line-height:1.12;
-    margin-inline:auto;max-width:24ch;
-  }
-  .sec-head h2 em{font-style:italic;color:var(--accent)}
-  .sec-head p{
-    font-size:clamp(17px,4.9vw,18px);
-    line-height:1.65;color:var(--ink-2);
-    max-width:56ch;margin:18px auto 0;
-  }
-  @media (min-width:768px){
-    .sec-head{margin-bottom:64px}
-    .sec-head h2{font-size:clamp(40px,4.6vw,60px);line-height:1.08}
-  }
+.menu-btn{
+  background:none;border:none;cursor:pointer;color:#fff;
+  width:44px;height:44px;display:grid;place-items:center;
+  transition:color .3s;
+}
+.menu-btn svg{width:26px;height:26px}
+header.scrolled .menu-btn{color:var(--escuro)}
+@media (min-width:1024px){.menu-btn{display:none}}
 
-  /* ====================  CREDENCIAIS  ==================== */
-  .credos{border-block:1px solid var(--rule);background:var(--surface)}
-  .credos-in{display:grid;grid-template-columns:1fr;padding-block:6px}
-  .credo{
-    padding:26px 0;text-align:center;
-    border-top:1px solid var(--rule-soft);
-  }
-  .credo:first-child{border-top:0}
-  .credo dt{
-    font-size:11px;font-weight:700;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent);margin:0 0 8px;
-  }
-  .credo dd{
-    margin:0;font-family:var(--display);
-    font-size:clamp(26px,8vw,30px);line-height:1.25;color:var(--ink);
-  }
-  .credo dd small{
-    display:block;font-family:var(--body);
-    font-size:14px;color:var(--ink-3);margin-top:8px;letter-spacing:0;
-  }
-  @media (min-width:600px){
-    .credos-in{grid-template-columns:1fr 1fr}
-    .credo{
-      padding:30px 24px;text-align:left;
-      border-left:1px solid var(--rule-soft);
-    }
-    .credo:nth-child(odd){border-left:0;padding-left:0}
-    .credo:nth-child(-n+2){border-top:0}
-  }
-  @media (min-width:1024px){
-    .credos-in{grid-template-columns:repeat(4,1fr)}
-    .credo{border-top:0;padding:34px 28px}
-    .credo:first-child{padding-left:0}
-    .credo:nth-child(odd){border-left:1px solid var(--rule-soft);padding-left:28px}
-    .credo:first-child{border-left:0;padding-left:0}
-    .credo dd{font-size:25px}
-  }
+/* menu do celular */
+.mobile-nav{
+  display:none;
+  position:fixed;inset:0;z-index:150;
+  background:var(--escuro);
+  flex-direction:column;align-items:center;justify-content:center;gap:28px;
+}
+.mobile-nav.open{display:flex}
+.mobile-nav a{
+  font-family:var(--body);font-size:18px;font-weight:500;
+  text-transform:uppercase;letter-spacing:.15em;color:#fff;
+}
+.mobile-nav a:hover{color:var(--acento-claro)}
+.mobile-nav-close{
+  position:absolute;top:20px;right:20px;
+  background:none;border:none;color:#fff;cursor:pointer;
+  width:46px;height:46px;display:grid;place-items:center;
+}
+.mobile-nav-close svg{width:28px;height:28px}
 
-  /* ====================  ETAPAS (rito processual)  ==================== */
-  .rito{display:grid;gap:0;margin-top:8px}
-  .etapa{
-    display:grid;grid-template-columns:1fr;gap:14px;
-    padding-block:38px;
-    border-top:1px solid var(--rule);
-    text-align:center;
+/* ====================  HERO  ==================== */
+#hero{
+  position:relative;
+  min-height:100svh;
+  overflow:hidden;
+  padding:0;
+  display:flex;
+  align-items:flex-end;
+  text-align:left;
+}
+.hero-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;object-position:50% 12%;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,
+    rgba(29,42,67,.30) 0%,
+    rgba(29,42,67,.38) 26%,
+    rgba(29,42,67,.72) 48%,
+    rgba(29,42,67,.93) 72%,
+    var(--escuro) 92%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  width:100%;max-width:680px;
+  margin-right:auto;
+  padding:0 24px 72px 6vw;
+  text-align:left;
+  color:var(--claro);
+}
+.hero-content .eyebrow{color:#EBC8A8;text-shadow:0 1px 4px rgba(16,24,36,.95)}
+.hero-content .eyebrow::before{background:#EBC8A8}
+.hero-content h1{
+  font-size:clamp(42px,12.5vw,76px);
+  line-height:1.06;
+  color:var(--claro);
+  margin-bottom:22px;
+}
+.hero-content h1 em{font-style:italic;color:var(--acento-claro)}
+.hero-content .hero-sub{
+  font-family:var(--body);
+  font-size:clamp(17px,4.8vw,19px);
+  line-height:1.7;
+  color:rgba(246,241,233,.78);
+  max-width:52ch;
+  margin-bottom:38px;
+}
+.hero-content .btn-cta{display:inline-flex}
+@media (min-width:1024px){
+  #hero{align-items:center;min-height:min(100svh,820px)}
+  .hero-img{object-position:72% 18%}
+  .hero-overlay{
+    background:
+      linear-gradient(to right,
+        rgba(29,42,67,.92) 0%,
+        rgba(29,42,67,.78) 38%,
+        rgba(29,42,67,.34) 68%,
+        rgba(29,42,67,.18) 100%),
+      linear-gradient(to bottom,
+        rgba(29,42,67,.42) 0%,
+        rgba(29,42,67,.30) 40%,
+        rgba(29,42,67,.52) 78%,
+        rgba(29,42,67,.72) 100%);
   }
-  .etapa:last-child{border-bottom:1px solid var(--rule)}
-  .momento{display:flex;flex-direction:column;align-items:center;gap:12px}
-  .momento .fase{
-    display:flex;flex-direction:column;align-items:center;gap:9px;
-    font-size:11px;font-weight:700;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--ink-3);
-  }
-  .momento .folio{
-    width:46px;height:46px;flex:none;
-    display:grid;place-items:center;border-radius:50%;
-    border:1px solid var(--rule);
-    font-family:var(--display);font-style:italic;font-weight:400;
-    font-size:20px;letter-spacing:.02em;
-    color:var(--accent);text-transform:none;
-    transition:border-color .3s,background .3s,color .3s;
-  }
-  .etapa:hover .momento .folio{
-    border-color:var(--accent);background:var(--accent);color:var(--ground);
-  }
-  .momento .marco{
-    font-family:var(--display);font-style:italic;
-    font-size:clamp(20px,6vw,23px);line-height:1.25;color:var(--accent);
-  }
-  .etapa h3{font-size:clamp(27px,8.2vw,32px);line-height:1.16}
-  .etapa p{color:var(--ink-2);font-size:clamp(17px,4.9vw,18px);line-height:1.7}
-  .etapa .entrega{
-    font-size:14px;color:var(--ink-3);
-    margin-top:16px;padding-top:16px;
-    border-top:1px dashed var(--rule);
-  }
-  .etapa .entrega b{color:var(--ink-2);font-weight:600}
-  @media (min-width:1024px){
-    .etapa{
-      grid-template-columns:165px 1fr 1fr;
-      gap:clamp(24px,4vw,52px);
-      padding-block:44px;
-      text-align:left;align-items:start;
-    }
-    .momento{flex-direction:column;align-items:flex-start;gap:10px}
-    .momento .fase{flex-direction:row;align-items:center;gap:10px}
-    .momento .folio{width:38px;height:38px;font-size:17px}
-    .etapa h3{font-size:30px}
-  }
+  .hero-content{padding:0 24px 0 6vw;max-width:660px}
+  .hero-content h1{font-size:clamp(50px,4.8vw,70px)}
+  .hero-content .hero-sub{max-width:46ch}
+}
 
-  /* ====================  ÁREAS DE ATUAÇÃO  ==================== */
-  .campos-sec{background:var(--surface);border-block:1px solid var(--rule)}
-  .campos{
-    display:grid;grid-template-columns:1fr;
-    gap:1px;background:var(--rule-soft);
-    border:1px solid var(--rule-soft);
-    margin-top:8px;
-  }
-  .campo{
-    background:var(--surface);
-    padding:38px 26px;
-    text-align:center;
-    position:relative;
-    transition:background .25s;
-  }
-  .campo::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:2px;
-    background:var(--accent);transform:scaleX(0);transform-origin:left;
-    transition:transform .4s cubic-bezier(.22,.61,.36,1);
-  }
-  .campo:hover{background:var(--ground)}
-  .campo:hover::before,.campo:focus-within::before{transform:scaleX(1)}
-  .campo .marca{
-    display:block;margin-bottom:14px;
-    font-size:11px;font-weight:700;letter-spacing:.16em;
-    text-transform:uppercase;color:var(--accent);
-  }
-  .campo h3{font-size:clamp(25px,7.4vw,29px);line-height:1.2;margin-bottom:14px}
-  .campo p{color:var(--ink-2);font-size:clamp(16.5px,4.7vw,17.5px);line-height:1.7}
-  @media (min-width:600px){
-    .campos{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (min-width:1024px){
-    .campos{grid-template-columns:repeat(3,1fr)}
-    .campo{padding:40px 32px 44px;text-align:left}
-  }
+/* ====================  SERVIÇOS (escuro)  ==================== */
+#servicos{background:var(--escuro)}
+#servicos h2{
+  font-size:clamp(34px,10.5vw,54px);
+  color:var(--claro);
+  margin-bottom:18px;
+}
+#servicos h2 em{font-style:italic;color:var(--acento-claro)}
+#servicos .eyebrow{color:var(--acento-claro)}
+#servicos .eyebrow::before{background:var(--acento-claro)}
+#servicos .sec-sub{
+  font-size:clamp(16px,4.4vw,17px);
+  line-height:1.7;
+  color:rgba(246,241,233,.66);
+  max-width:60ch;margin:0 auto 54px;
+}
+@media (min-width:768px){
+  #servicos h2{font-size:clamp(38px,4.8vw,56px)}
+}
 
-  /* ====================  SOBRE  ==================== */
-  .sobre-grid{
-    display:grid;grid-template-columns:1fr;
-    gap:40px;align-items:center;
-  }
-  .sobre-foto{position:relative;order:-1}
-  .sobre-foto img{
-    width:100%;height:auto;
-    aspect-ratio:4/3;
-    object-fit:cover;object-position:50% 22%;
-    filter:saturate(.94);
-  }
-  .sobre-texto{text-align:center}
-  .sobre h2{font-size:clamp(34px,11.5vw,56px);line-height:1.12;margin-top:0}
-  .sobre .corpo{
-    display:grid;gap:20px;margin-top:22px;
-    color:var(--ink-2);font-size:clamp(17px,4.9vw,18px);line-height:1.75;
-    max-width:56ch;margin-inline:auto;text-align:left;
-  }
-  .sobre .corpo b{color:var(--ink);font-weight:600}
-  .sobre .assinatura{
-    display:inline-block;position:relative;
-    font-family:var(--display);font-style:italic;
-    font-size:clamp(28px,8.6vw,34px);
-    color:var(--accent);margin-top:32px;
-  }
-  .sobre .assinatura::after{
-    content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;
-    background:var(--accent);transform:scaleX(0);transform-origin:left;
-    transition:transform 1.1s cubic-bezier(.22,.61,.36,1);
-  }
-  .sobre .assinatura.escrita::after{transform:scaleX(1)}
-  .registro{
-    display:flex;flex-direction:column;gap:22px;align-items:center;
-    margin-top:30px;padding-top:24px;border-top:1px solid var(--rule);
-  }
-  .registro div{display:grid;gap:5px;text-align:center}
-  .registro dt{
-    font-size:11px;font-weight:700;letter-spacing:.14em;
-    text-transform:uppercase;color:var(--ink-3);
-  }
-  .registro dd{
-    margin:0;font-family:var(--display);font-size:clamp(22px,6.4vw,26px);
-    color:var(--ink);font-variant-numeric:tabular-nums;
-  }
-  @media (min-width:1024px){
-    .sobre-grid{grid-template-columns:.85fr 1.15fr;gap:clamp(36px,5vw,70px)}
-    .sobre-foto{order:0}
-    .sobre-foto img{aspect-ratio:auto;object-position:center}
-    .sobre-foto::after{
-      content:"";position:absolute;inset:0;
-      border:1px solid var(--accent);pointer-events:none;
-      transform:translate(-16px,-16px);
-    }
-    .sobre-texto{text-align:left}
-    .sobre h2{font-size:clamp(38px,4.6vw,56px);line-height:1.08}
-    .sobre .corpo{margin-inline:0;max-width:60ch}
-    .registro{flex-direction:row;align-items:flex-start;gap:34px}
-    .registro div{text-align:left}
-  }
+.cards-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:40px}
+@media (min-width:600px){.cards-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.cards-grid{grid-template-columns:repeat(3,1fr)}}
 
-  /* ====================  QUANDO CHAMAR  ==================== */
-  .quando{display:grid;grid-template-columns:1fr;gap:22px}
-  .quando ul{display:grid;gap:24px;margin:0;padding:0;list-style:none}
-  .quando li{
-    list-style:none;text-align:left;
-    padding-left:20px;border-left:2px solid var(--accent);
-    font-size:clamp(17px,4.9vw,18px);line-height:1.7;color:var(--ink-2);
-  }
-  .quando b{
-    display:block;color:var(--ink);font-weight:600;
-    font-size:clamp(18px,5.4vw,20px);margin-bottom:7px;
-  }
-  @media (min-width:768px){
-    .quando{grid-template-columns:1fr 1fr;gap:clamp(28px,3.5vw,48px)}
-  }
+.card{
+  border:1px solid var(--hair);
+  border-radius:2px;
+  padding:38px 28px;
+  text-align:center;
+  transition:border-color .25s,background .25s;
+}
+.card:hover{border-color:var(--acento-claro);background:rgba(246,241,233,.03)}
+.card .momento{
+  display:block;
+  font-family:var(--body);font-size:10.5px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.17em;
+  color:var(--acento-claro);margin-bottom:14px;
+}
+.card h3{
+  font-size:clamp(24px,6.6vw,27px);
+  color:var(--claro);margin-bottom:14px;line-height:1.2;
+}
+.card p{
+  font-size:clamp(16px,4.3vw,16.5px);
+  line-height:1.7;color:rgba(246,241,233,.64);
+}
 
-  /* ====================  FECHAMENTO  ==================== */
-  .fechamento{background:var(--escuro);color:var(--claro)}
-  .fechamento .wrap{
-    display:grid;grid-template-columns:1fr;gap:34px;
-    padding-block:76px;text-align:center;
-  }
-  .fechamento .eyebrow{color:var(--conhaque-claro);justify-content:center}
-  .fechamento .eyebrow::before{background:var(--conhaque-claro)}
-  .fechamento h2{
-    font-size:clamp(34px,11.5vw,56px);line-height:1.1;color:var(--claro);
-    margin-inline:auto;max-width:22ch;
-  }
-  .fechamento p{
-    margin:18px auto 0;color:rgba(246,241,233,.72);
-    font-size:clamp(17px,4.9vw,18px);line-height:1.65;max-width:46ch;
-  }
-  .fechamento .acoes{display:flex;flex-direction:column;gap:14px;width:100%}
-  .fechamento .acoes .btn{width:100%}
-  .btn-wa{background:var(--conhaque);border-color:var(--conhaque);color:#FFF8F0}
-  .btn-wa:hover{background:var(--conhaque-claro);border-color:var(--conhaque-claro);color:#1A1208}
-  .btn-ghost{border-color:rgba(246,241,233,.4);color:var(--claro);background:transparent}
-  .btn-ghost:hover{border-color:var(--conhaque-claro);color:var(--conhaque-claro)}
-  @media (min-width:768px){
-    .fechamento .wrap{padding-block:130px}
-  }
-  @media (min-width:1024px){
-    .fechamento .wrap{
-      grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,64px);
-      align-items:end;text-align:left;
-    }
-    .fechamento .eyebrow{justify-content:flex-start}
-    .fechamento h2{margin-inline:0;max-width:none}
-    .fechamento p{margin-inline:0}
-    .fechamento .acoes{align-items:stretch}
-  }
+/* ====================  OUTROS SERVIÇOS (claro)  ==================== */
+#areas{background:var(--bg-claro)}
+#areas h2{font-size:clamp(34px,10.5vw,54px);color:var(--escuro);margin-bottom:18px}
+#areas h2 em{font-style:italic;color:var(--acento)}
+#areas .sec-sub{
+  font-size:clamp(16px,4.4vw,17px);line-height:1.7;
+  color:var(--tinta-2);max-width:58ch;margin:0 auto 54px;
+}
+@media (min-width:768px){
+  #areas h2{font-size:clamp(38px,4.8vw,56px)}
+}
+.areas-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:1px;background:var(--hair-escuro);
+  border:1px solid var(--hair-escuro);
+  margin-top:40px;
+}
+@media (min-width:600px){.areas-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1024px){.areas-grid{grid-template-columns:repeat(4,1fr)}}
 
-  /* ====================  RODAPÉ  ==================== */
-  footer{background:var(--escuro);color:#A9B3C4;border-top:1px solid rgba(255,255,255,.08)}
-  .foot{
-    display:flex;flex-direction:column;align-items:center;text-align:center;
-    gap:16px;padding-block:36px;font-size:14px;
-  }
-  .foot .dados{display:flex;flex-direction:column;align-items:center;gap:10px}
-  .foot .nome-rodape{font-family:var(--display);font-size:20px;color:var(--claro)}
-  .foot a{color:#C9D1DE}
-  .foot a:hover{color:var(--conhaque-claro)}
-  @media (min-width:900px){
-    .foot{
-      flex-direction:row;justify-content:space-between;align-items:center;
-      text-align:left;gap:24px;
-    }
-    .foot .dados{flex-direction:row;align-items:center;gap:22px}
-  }
+.area{
+  background:var(--bg-claro);
+  padding:36px 26px;
+  text-align:center;
+  position:relative;
+  transition:background .25s;
+}
+.area::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--acento);transform:scaleX(0);transform-origin:left;
+  transition:transform .4s cubic-bezier(.22,.61,.36,1);
+}
+.area:hover{background:var(--claro)}
+.area:hover::before{transform:scaleX(1)}
+.area .marca{
+  display:block;
+  font-size:10px;font-weight:700;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--acento);margin-bottom:12px;
+}
+.area h3{font-size:clamp(22px,5.8vw,24px);color:var(--escuro);margin-bottom:12px}
+.area p{font-size:clamp(15.5px,4.1vw,16px);line-height:1.7;color:var(--tinta-2)}
 
+/* ====================  SOBRE  ==================== */
+#sobre{background:var(--claro)}
+#sobre h2{font-size:clamp(34px,10.5vw,54px);color:var(--escuro);margin-bottom:20px}
+#sobre h2 em{font-style:italic;color:var(--acento)}
+@media (min-width:768px){
+  #sobre h2{font-size:clamp(38px,4.8vw,56px)}
+}
+.sobre-grid{
+  display:grid;grid-template-columns:1fr;
+  gap:44px;align-items:center;margin-top:48px;text-align:left;
+}
+@media (min-width:900px){
+  .sobre-grid{grid-template-columns:1fr 1fr;gap:64px}
+}
+.sobre-foto{position:relative}
+.sobre-foto img{
+  width:100%;height:auto;
+  aspect-ratio:4/5;
+  object-fit:cover;object-position:50% 18%;
+  border-radius:2px;
+}
+.sobre-foto::after{
+  content:"";position:absolute;inset:0;
+  border:1px solid var(--acento);border-radius:2px;
+  transform:translate(14px,14px);pointer-events:none;
+}
+@media (min-width:900px){
+  .sobre-foto img{aspect-ratio:3/4}
+}
+.sobre-texto h2,.sobre-texto p,.sobre-texto .eyebrow{text-align:left}
+.sobre-texto .corpo{display:grid;gap:18px;margin-top:8px}
+.sobre-texto .corpo p{
+  font-size:clamp(16px,4.4vw,17px);line-height:1.8;color:var(--tinta-2);
+}
+.sobre-texto .corpo b{color:var(--escuro);font-weight:600}
+.assinatura{
+  display:inline-block;
+  font-family:var(--display);font-style:italic;
+  font-size:clamp(27px,7.4vw,32px);
+  color:var(--acento);margin-top:30px;
+}
+.numeros-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:22px;margin-top:38px;
+}
+.numero-item{
+  text-align:left;padding:22px 0;
+  border-top:1px solid var(--hair-escuro);
+}
+.numero-val{
+  display:block;
+  font-family:var(--display);
+  font-size:clamp(30px,8vw,40px);
+  font-weight:500;color:var(--acento);line-height:1.1;
+  font-variant-numeric:tabular-nums;
+}
+.numero-label{
+  display:block;margin-top:8px;
+  font-family:var(--body);font-size:10.5px;
+  text-transform:uppercase;letter-spacing:.17em;
+  color:var(--cinza);
+}
 
-  /* ====================================================================
-     RITMO DE FUNDOS — seções escuras alternando com claras, como na
-     referência. As seções escuras invertem os tokens de tinta localmente.
-     ==================================================================== */
-  .inverso{
-    background:var(--escuro);
-    color:rgba(246,241,233,.72);
-  }
-  .inverso h2,.inverso h3{color:var(--claro)}
-  .inverso .sec-head p{color:rgba(246,241,233,.66)}
-  .inverso .eyebrow{color:var(--conhaque-claro)}
-  .inverso .eyebrow::before{background:var(--conhaque-claro)}
-  .inverso .etapa{border-top-color:rgba(255,255,255,.1)}
-  .inverso .etapa:last-child{border-bottom-color:rgba(255,255,255,.1)}
-  .inverso .etapa p{color:rgba(246,241,233,.66)}
-  .inverso .etapa .entrega{
-    color:rgba(246,241,233,.5);border-top-color:rgba(255,255,255,.12);
-  }
-  .inverso .etapa .entrega b{color:rgba(246,241,233,.78)}
-  .inverso .momento .fase{color:rgba(246,241,233,.5)}
-  .inverso .momento .folio{border-color:rgba(255,255,255,.22);color:var(--conhaque-claro)}
-  .inverso .etapa:hover .momento .folio{
-    border-color:var(--conhaque-claro);background:var(--conhaque-claro);color:var(--escuro);
-  }
-  .inverso .momento .marco{color:var(--conhaque-claro)}
+/* ====================  DÚVIDAS (escuro)  ==================== */
+#duvidas{background:var(--escuro)}
+#duvidas h2{font-size:clamp(34px,10.5vw,54px);color:var(--claro);margin-bottom:18px}
+#duvidas h2 em{font-style:italic;color:var(--acento-claro)}
+#duvidas .eyebrow{color:var(--acento-claro)}
+#duvidas .eyebrow::before{background:var(--acento-claro)}
+#duvidas .sec-sub{
+  font-size:clamp(16px,4.4vw,17px);line-height:1.7;
+  color:rgba(246,241,233,.66);max-width:56ch;margin:0 auto 48px;
+}
+@media (min-width:768px){
+  #duvidas h2{font-size:clamp(38px,4.8vw,56px)}
+}
+.faq-list{max-width:860px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--hair)}
+.faq-item summary{
+  cursor:pointer;list-style:none;
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(20px,5.6vw,23px);line-height:1.32;
+  color:var(--claro);
+  padding:26px 46px 26px 0;
+  position:relative;text-align:left;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{
+  content:"+";
+  position:absolute;right:0;top:50%;transform:translateY(-50%);
+  font-family:var(--body);font-size:27px;font-weight:400;
+  color:var(--acento-claro);line-height:1;
+}
+.faq-item[open] summary::after{content:"−"}
+.faq-item p{
+  font-size:clamp(16px,4.3vw,17px);line-height:1.8;
+  color:rgba(246,241,233,.66);
+  padding-bottom:28px;max-width:72ch;text-align:left;
+}
 
-  /* ---------- FAQ em acordeão ---------- */
-  .faq-list{margin-top:8px}
-  .faq-item{border-bottom:1px solid var(--rule)}
-  .faq-item summary{
-    cursor:pointer;list-style:none;
-    font-family:var(--display);font-weight:500;
-    font-size:clamp(20px,5.8vw,23px);line-height:1.32;
-    color:var(--ink);
-    padding:26px 44px 26px 0;
-    position:relative;
-    text-align:left;
-  }
-  .faq-item summary::-webkit-details-marker{display:none}
-  .faq-item summary::after{
-    content:"+";
-    position:absolute;right:0;top:50%;transform:translateY(-50%);
-    font-family:var(--body);font-size:26px;font-weight:400;
-    color:var(--accent);line-height:1;
-  }
-  .faq-item[open] summary::after{content:"−"}
-  .faq-item p{
-    font-size:clamp(17px,4.9vw,18px);line-height:1.75;
-    color:var(--ink-2);
-    padding-bottom:26px;max-width:72ch;text-align:left;
-  }
-  .inverso .faq-item{border-bottom-color:rgba(255,255,255,.1)}
-  .inverso .faq-item summary{color:var(--claro)}
-  .inverso .faq-item p{color:rgba(246,241,233,.66)}
+/* ====================  CTA  ==================== */
+#cta{background:var(--claro)}
+#cta .cta-top{max-width:640px;margin:0 auto;text-align:center}
+#cta .badge{
+  display:inline-block;
+  background:rgba(168,108,73,.12);color:var(--acento);
+  font-family:var(--body);font-size:11px;font-weight:600;
+  text-transform:uppercase;letter-spacing:.17em;
+  padding:9px 18px;border-radius:2px;margin-bottom:22px;
+}
+#cta h2{font-size:clamp(32px,9.6vw,50px);color:var(--escuro);margin-bottom:18px}
+#cta h2 em{font-style:italic;color:var(--acento)}
+#cta .cta-sub{
+  font-size:clamp(16px,4.4vw,17px);line-height:1.7;
+  color:var(--tinta-2);margin-bottom:38px;
+}
+#cta .btn-cta{display:inline-flex;margin:0 auto 56px}
+@media (min-width:768px){
+  #cta h2{font-size:clamp(36px,4.4vw,52px)}
+}
 
-  /* ---------- botão flutuante de WhatsApp ---------- */
-  .zap{
-    position:fixed;right:18px;bottom:18px;z-index:50;
-    width:58px;height:58px;border-radius:50%;
-    display:grid;place-items:center;
-    background:#25D366;color:#fff;
-    box-shadow:0 6px 20px rgba(0,0,0,.28);
-    transition:transform .25s;
-  }
-  .zap:hover{transform:scale(1.06)}
-  .zap svg{width:30px;height:30px}
-  @media (min-width:768px){
-    .zap{right:26px;bottom:26px;width:62px;height:62px}
-  }
+.cta-info{
+  max-width:620px;margin:0 auto;
+  background:var(--escuro);border-radius:2px;
+  padding:38px 28px;
+  display:grid;gap:26px;
+}
+@media (min-width:600px){
+  .cta-info{padding:42px 40px}
+}
+.cta-info-item{display:flex;align-items:flex-start;gap:16px;text-align:left}
+.cta-info-item svg{
+  width:21px;height:21px;flex:none;margin-top:3px;color:var(--acento-claro);
+}
+.cta-info-text{
+  font-size:15px;line-height:1.6;color:rgba(246,241,233,.72);
+}
+.cta-info-text strong{
+  display:block;color:var(--claro);font-weight:600;
+  font-size:16px;margin-bottom:3px;
+}
+.cta-info-text a:hover{color:var(--acento-claro)}
 
-  /* ---------- menu do celular ---------- */
-  .menu-btn{
-    display:inline-grid;place-items:center;
-    width:44px;height:44px;flex:none;
-    background:none;border:0;cursor:pointer;color:var(--ink);
-  }
-  .menu-btn svg{width:24px;height:24px}
-  @media (min-width:1024px){.menu-btn{display:none}}
+/* ====================  RODAPÉ  ==================== */
+footer{background:var(--escuro);padding:54px 0 34px;text-align:center}
+.footer-inner{width:min(1180px,92vw);margin:0 auto}
+.footer-logo{
+  font-family:var(--display);font-size:24px;font-weight:500;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--claro);
+}
+.footer-cargo{
+  font-family:var(--body);font-size:10px;font-weight:600;
+  letter-spacing:.3em;text-transform:uppercase;
+  color:rgba(246,241,233,.5);margin-top:4px;
+}
+.footer-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;
+  margin:28px 0;
+}
+.footer-links a{
+  font-size:13px;letter-spacing:.06em;color:rgba(246,241,233,.66);
+}
+.footer-links a:hover{color:var(--acento-claro)}
+.footer-line{
+  border-top:1px solid var(--hair);
+  padding-top:24px;
+  font-size:12.5px;color:rgba(246,241,233,.45);
+  display:grid;gap:6px;
+}
 
-  .menu-painel{
-    position:fixed;inset:0;z-index:70;
-    background:var(--escuro);
-    display:grid;align-content:center;justify-items:center;gap:6px;
-    padding:32px;
-    transform:translateY(-100%);
-    transition:transform .35s cubic-bezier(.22,.61,.36,1);
-  }
-  .menu-painel[data-aberto="1"]{transform:none}
-  .menu-painel a{
-    font-family:var(--display);font-size:30px;color:var(--claro);
-    padding:14px 8px;
-  }
-  .menu-painel a:hover{color:var(--conhaque-claro)}
-  .menu-fechar{
-    position:absolute;top:18px;right:18px;
-    width:46px;height:46px;display:grid;place-items:center;
-    background:none;border:0;cursor:pointer;color:var(--claro);
-  }
-  .menu-fechar svg{width:26px;height:26px}
-  @media (min-width:1024px){.menu-painel{display:none}}
+/* ---------- WhatsApp flutuante ---------- */
+.whats-float{
+  position:fixed;right:18px;bottom:18px;z-index:80;
+  width:58px;height:58px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#25D366;color:#fff;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);
+  transition:transform .25s;
+}
+.whats-float:hover{transform:scale(1.07)}
+.whats-float svg{width:31px;height:31px}
+@media (min-width:768px){
+  .whats-float{right:26px;bottom:26px;width:62px;height:62px}
+}
 
-  /* ====================  MOVIMENTO  ==================== */
-  @keyframes sobe{from{opacity:.35;transform:translateY(10px)}to{opacity:1;transform:none}}
-  @keyframes risca{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  @keyframes assenta{from{opacity:.55;transform:scale(1.012)}to{opacity:1;transform:none}}
-
-  .hero .eyebrow,.hero h1,.hero .sub,.hero .lead,.hero-cta{
-    animation:sobe .75s cubic-bezier(.22,.61,.36,1) both;
-  }
-  .hero h1{animation-delay:.06s}
-  .hero .sub{animation-delay:.14s}
-  .hero .lead{animation-delay:.2s}
-  .hero-cta{animation-delay:.26s}
-  .portrait img{animation:assenta .9s cubic-bezier(.22,.61,.36,1) .12s both}
-  @media (min-width:1024px){
-    .hero-texto::before{transform-origin:top;animation:risca .9s cubic-bezier(.22,.61,.36,1) .1s both}
-    .portrait .moldura::after{transform-origin:left top;animation:sobe .8s ease-out .5s both}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .hero .eyebrow,.hero h1,.hero .sub,.hero .lead,.hero-cta,
-    .portrait img,.hero-texto::before,.portrait .moldura::after{animation:none}
-    .sobre .assinatura::after{transform:scaleX(1);transition:none}
-  }
+/* ---------- revelação ao rolar ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
+}
 </style>
 
 <a class="skip" href="#conteudo">Ir para o conteúdo principal</a>
 
-<header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">
-      <span class="nome">Dra. Danielle Crespo</span>
-      <span class="crm">CRM-MS 16.924</span>
+<header id="topo">
+  <div class="header-inner">
+    <a class="logo" href="#hero">
+      <span class="nome">Danielle Crespo</span>
+      <span class="cargo">Médica · CRM-MS 16.924</span>
     </a>
-    <nav class="nav" aria-label="Seções">
-      <a href="#atuacao">Como atuo</a>
-      <a href="#campos">Áreas</a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#areas">Áreas</a>
       <a href="#sobre">Sobre</a>
       <a href="#duvidas">Dúvidas</a>
-      <a href="#quando">Quando chamar</a>
+      <a href="#cta">Contato</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPainel">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobileNav">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
-    <a class="btn btn-solid btn-sm" href="https://wa.me/5521996326340" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-      WhatsApp
-    </a>
   </div>
 </header>
 
-<div class="menu-painel" id="menuPainel" data-aberto="0" aria-hidden="true">
-  <button class="menu-fechar" id="menuFechar" aria-label="Fechar menu">
+<div class="mobile-nav" id="mobileNav" aria-hidden="true">
+  <button class="mobile-nav-close" id="menuClose" aria-label="Fechar menu">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
   </button>
-  <a href="#atuacao">Como atuo</a>
-  <a href="#campos">Áreas</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#areas">Áreas</a>
   <a href="#sobre">Sobre</a>
   <a href="#duvidas">Dúvidas</a>
-  <a href="#quando">Quando chamar</a>
+  <a href="#cta">Contato</a>
 </div>
 
 <main id="conteudo">
-  <div id="top"></div>
 
-  <!-- HERO -->
-  <section class="hero">
-    <figure class="portrait" style="margin:0">
-      <span class="moldura"><img src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, sentada em seu consultório" width="1000" height="1500"></span>
-      <figcaption>Dra. Danielle Crespo &middot; Médica &middot; CRM-MS 16.924</figcaption>
-    </figure>
-    <div class="hero-grid">
-      <div class="hero-texto">
-        <p class="eyebrow">Assistência técnica médica &middot; Perícias</p>
-        <h1>A perícia decide o processo.<br><em>Alguém precisa <span style="white-space:nowrap">lê-la</span> com olhos médicos.</em></h1>
-        <p class="sub">Assistência técnica em perícia médica para advogados, escritórios, empresas e particulares.</p>
-        <p class="lead">
-          Análise de documentação médica, elaboração de quesitos, acompanhamento do ato pericial
-          e crítica técnica de laudos em demandas previdenciárias, cíveis, trabalhistas e securitárias.
-          Cada trabalho é assinado por quem o conduz.
-        </p>
-        <div class="hero-cta">
-          <a class="btn btn-solid" href="https://wa.me/5521996326340" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-            Falar no WhatsApp
-          </a>
-          <a class="btn btn-line" href="#atuacao">Ver como atuo</a>
-        </div>
+  <!-- ==================== HERO ==================== -->
+  <section id="hero">
+    <img class="hero-img" src="img/danielle-retrato.jpg" alt="Dra. Danielle Crespo, médica, em seu consultório" width="1000" height="1500">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Assistência técnica médica</p>
+      <h1>Precisão em <em>perícias médicas</em></h1>
+      <p class="hero-sub">
+        Análise médico-pericial, assistência técnica e documentos médicos
+        fundamentados para advogados, escritórios, empresas e particulares.
+      </p>
+      <a class="btn-cta" href="https://wa.me/5521996326340" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+        Agende uma consulta
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== SERVIÇOS ==================== -->
+  <section id="servicos">
+    <div class="container">
+      <p class="eyebrow reveal">Nossos serviços</p>
+      <h2 class="reveal">Cada momento do processo pede um <em>trabalho diferente</em></h2>
+      <p class="sec-sub reveal">
+        Atuação especializada em análise médico-pericial, assistência técnica e elaboração
+        de documentos médicos fundamentados, em demandas administrativas, previdenciárias,
+        judiciais e securitárias. Abaixo, as cinco frentes na ordem em que o processo
+        costuma pedi-las.
+      </p>
+
+      <div class="cards-grid">
+        <article class="card reveal">
+          <span class="momento">Ainda não ajuizado</span>
+          <h3>Análise de viabilidade técnica</h3>
+          <p>Leitura prévia de documentos, para dizer se a tese tem sustentação técnica, quais provas faltam e o que esperar da perícia.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="momento">Perícia designada</span>
+          <h3>Elaboração de quesitos estratégicos</h3>
+          <p>Quesitos escritos para os pontos controvertidos do processo, em linguagem médica precisa.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="momento">Ato pericial marcado</span>
+          <h3>Acompanhamento presencial da perícia</h3>
+          <p>Presença no ato pericial como Assistente Técnica da parte, com registro do que foi examinado e do que ficou de fora.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="momento">Laudo já juntado</span>
+          <h3>Análise crítica de laudo</h3>
+          <p>Avaliação do método, omissões, fundamentações e coerência do laudo que está nos autos, apontando o que precisa ser esclarecido.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="momento">Audiência marcada</span>
+          <h3>Esclarecimentos técnicos</h3>
+          <p>Esclarecimento em audiência do parecer ou da manifestação apresentada, conforme agenda combinada.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- CREDENCIAIS -->
-  <section class="credos" aria-label="Informações profissionais">
-    <dl class="wrap credos-in">
-      <div class="credo">
-        <dt>Registro</dt>
-        <dd>CRM-MS 16.924<small>Médica</small></dd>
-      </div>
-      <div class="credo">
-        <dt>Atuação</dt>
-        <dd>Todo o Brasil<small>Presencial e remota, conforme o ato</small></dd>
-      </div>
-      <div class="credo">
-        <dt>Para quem</dt>
-        <dd>Advogados e partes<small>Escritórios, empresas e particulares</small></dd>
-      </div>
-      <div class="credo">
-        <dt>Contato direto</dt>
-        <dd>(21) 99632-6340<small>WhatsApp e telefone</small></dd>
-      </div>
-    </dl>
-  </section>
+  <!-- ==================== OUTROS SERVIÇOS ==================== -->
+  <section id="areas">
+    <div class="container">
+      <p class="eyebrow reveal">Outros serviços</p>
+      <h2 class="reveal">Onde a <em>prova médica</em> costuma decidir</h2>
+      <p class="sec-sub reveal">
+        Demandas em que a conclusão depende de ler corretamente um prontuário,
+        um exame ou um laudo.
+      </p>
 
-  <!-- RITO: etapas na ordem do processo -->
-  <section class="sec inverso" id="atuacao">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Como atuo</p>
-        <h2>Cada momento do processo pede um trabalho diferente</h2>
-        <p>
-          A assistência técnica tem hora certa de entrar. Abaixo, as cinco frentes na ordem
-          em que o processo costuma pedi-las — do antes de ajuizar até a audiência.
-          Se o seu caso já passou de uma delas, começamos da etapa em que ele está.
-        </p>
-      </div>
-
-      <div class="rito">
-        <article class="etapa">
-          <div class="momento">
-            <span class="fase"><span class="folio" aria-hidden="true">I</span>Etapa 1</span>
-            <span class="marco">Ainda não ajuizado</span>
-          </div>
-          <div>
-            <h3>Análise de viabilidade técnica</h3>
-          </div>
-          <div>
-            <p>Leitura prévia da documentação médica para dizer se a tese tem sustentação técnica, quais provas faltam e o que esperar da perícia.</p>
-            <p class="entrega"><b>Você recebe:</b> parecer de viabilidade com as lacunas documentais apontadas.</p>
-          </div>
-        </article>
-
-        <article class="etapa">
-          <div class="momento">
-            <span class="fase"><span class="folio" aria-hidden="true">II</span>Etapa 2</span>
-            <span class="marco">Perícia designada</span>
-          </div>
-          <div>
-            <h3>Elaboração de quesitos estratégicos</h3>
-          </div>
-          <div>
-            <p>Quesitos escritos sobre os pontos controvertidos do processo, em linguagem médica precisa, que não permitam resposta evasiva.</p>
-            <p class="entrega"><b>Você recebe:</b> rol de quesitos pronto para protocolo.</p>
-          </div>
-        </article>
-
-        <article class="etapa">
-          <div class="momento">
-            <span class="fase"><span class="folio" aria-hidden="true">III</span>Etapa 3</span>
-            <span class="marco">Ato pericial marcado</span>
-          </div>
-          <div>
-            <h3>Acompanhamento do ato pericial</h3>
-          </div>
-          <div>
-            <p>Presença no ato como assistente técnica da parte, com registro do que foi efetivamente examinado — e do que ficou de fora.</p>
-            <p class="entrega"><b>Você recebe:</b> relato do exame e das omissões observadas no ato.</p>
-          </div>
-        </article>
-
-        <article class="etapa">
-          <div class="momento">
-            <span class="fase"><span class="folio" aria-hidden="true">IV</span>Etapa 4</span>
-            <span class="marco">Laudo já juntado</span>
-          </div>
-          <div>
-            <h3>Análise crítica de laudo</h3>
-          </div>
-          <div>
-            <p>Avaliação do método, das omissões, da fundamentação e da coerência interna do laudo que está nos autos, apontando o que precisa ser esclarecido.</p>
-            <p class="entrega"><b>Você recebe:</b> parecer divergente ou manifestação sobre o laudo.</p>
-          </div>
-        </article>
-
-        <article class="etapa">
-          <div class="momento">
-            <span class="fase"><span class="folio" aria-hidden="true">V</span>Etapa 5</span>
-            <span class="marco">Audiência marcada</span>
-          </div>
-          <div>
-            <h3>Esclarecimentos técnicos</h3>
-          </div>
-          <div>
-            <p>Esclarecimento em audiência do parecer ou da manifestação apresentada, conforme agenda combinada previamente.</p>
-            <p class="entrega"><b>Você recebe:</b> sustentação técnica do que foi afirmado por escrito.</p>
-          </div>
-        </article>
-      </div>
-      </div>
-  </section>
-
-  <!-- CAMPOS -->
-  <section class="campos-sec" id="campos">
-    <div class="sec wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Áreas de atuação</p>
-        <h2>Onde a prova médica costuma decidir</h2>
-        <p>Demandas em que a conclusão depende de ler corretamente um prontuário, um exame ou um laudo.</p>
-      </div>
-
-      <div class="campos">
-        <article class="campo">
-          <span class="marca">Análise documental</span>
+      <div class="areas-grid">
+        <article class="area reveal">
+          <span class="marca">Análise de documentos médicos</span>
           <h3>Documentação médica</h3>
-          <p>Análise técnica de prontuários, relatórios, atestados, exames e demais documentos, identificando o que é relevante para a fundamentação da demanda.</p>
+          <p>Análise técnica de prontuários, relatórios, atestados, exames e demais documentos médicos, identificando informações relevantes para a fundamentação de demandas médico-legais.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Produção técnica</span>
-          <h3>Parecer especializado</h3>
-          <p>Pareceres médicos fundamentados em evidência científica e literatura especializada, para subsidiar decisões judiciais e extrajudiciais.</p>
+        <article class="area reveal">
+          <span class="marca">Parecer técnico especializado</span>
+          <h3>Avaliação médico-pericial</h3>
+          <p>Elaboração de pareceres médicos fundamentados em evidências científicas, literatura especializada e análise técnico-pericial, para subsidiar decisões judiciais e extrajudiciais.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Capacidade laboral</span>
+        <article class="area reveal">
+          <span class="marca">Avaliação da capacidade laboral</span>
           <h3>Incapacidade para o trabalho</h3>
-          <p>Avaliação das condições de saúde e de suas repercussões sobre a capacidade de trabalho, considerando limitações funcionais e exigências ocupacionais.</p>
+          <p>Avaliação médico-pericial das condições de saúde e suas repercussões sobre a capacidade para o exercício das atividades profissionais, considerando limitações funcionais e exigências ocupacionais.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Previdenciário</span>
-          <h3>INSS e benefícios</h3>
-          <p>Análise de situações envolvendo incapacidade laboral, doenças, sequelas e limitações funcionais em demandas por benefícios previdenciários.</p>
+        <article class="area reveal">
+          <span class="marca">Demandas previdenciárias</span>
+          <h3>INSS e benefícios previdenciários</h3>
+          <p>Análise médico-pericial de situações envolvendo incapacidade laboral, doenças, sequelas e limitações funcionais, oferecendo suporte técnico para demandas relacionadas a benefícios previdenciários.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Judicial</span>
-          <h3>Cíveis, trabalhistas e outras esferas</h3>
-          <p>Assessoria técnica em processos judiciais e extrajudiciais — cíveis, trabalhistas, criminais e de família — com análise documental e manifestações técnicas.</p>
+        <article class="area reveal">
+          <span class="marca">Suporte médico-legal</span>
+          <h3>Demandas cíveis, trabalhistas e outras esferas</h3>
+          <p>Assessoria técnica médica em processos judiciais e extrajudiciais, incluindo demandas cíveis, trabalhistas, criminais e de família, com análise documental e elaboração de manifestações técnicas.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Securitário</span>
+        <article class="area reveal">
+          <span class="marca">Demandas securitárias</span>
           <h3>Seguros e indenizações</h3>
-          <p>Avaliação técnica de documentos e condições clínicas em seguros de vida, invalidez e demais coberturas, para fundamentar demandas e contestações.</p>
+          <p>Avaliação técnico-médica de documentos e condições clínicas relacionadas a seguros de vida, invalidez e coberturas securitárias, auxiliando na fundamentação de demandas e contestações.</p>
         </article>
 
-        <article class="campo">
-          <span class="marca">Responsabilidade médica</span>
-          <h3>Suspeita de erro médico</h3>
-          <p>Análise da assistência prestada — prontuários, condutas, protocolos e evidências — em demandas que envolvam suspeita de falha ou responsabilidade profissional.</p>
+        <article class="area reveal">
+          <span class="marca">Falhas na assistência médica</span>
+          <h3>Possível erro médico</h3>
+          <p>Análise técnica da assistência prestada, avaliação de prontuários, condutas médicas, protocolos e evidências científicas em demandas que envolvam suspeita de erro médico ou responsabilidade profissional.</p>
         </article>
 
-        <article class="campo">
+        <article class="area reveal">
           <span class="marca">Financiamento imobiliário</span>
           <h3>Seguro habitacional e invalidez</h3>
-          <p>Análise de documentação médica e de condições de saúde em demandas securitárias vinculadas a financiamento imobiliário, incluindo invalidez e cobertura contratual.</p>
+          <p>Análise de documentação médica e avaliação de condições de saúde relacionadas a demandas securitárias vinculadas ao financiamento imobiliário, incluindo situações de invalidez e cobertura contratual.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- SOBRE -->
-  <section class="sec wrap sobre" id="sobre">
-    <div class="sobre-grid">
-      <figure class="sobre-foto" style="margin:0">
-        <img src="img/danielle-escritorio.jpg" alt="Dra. Danielle Crespo em seu escritório, com um livro de psicopatologia na mão" width="1000" height="1500">
-      </figure>
-      <div class="sobre-texto">
-        <p class="eyebrow">Responsável técnica</p>
-        <h2>Quem analisa, assina</h2>
-        <div class="corpo">
-          <p>
-            Sou <b>Danielle Crespo</b>, médica inscrita no CRM-MS sob o nº 16.924, dedicada à
-            análise médico-pericial e à assistência técnica em demandas que dependem de prova médica.
-          </p>
-          <p>
-            Meu trabalho é traduzir o que está no prontuário, no exame e no laudo para a linguagem
-            que o processo exige — sem exagerar o que a documentação sustenta e sem deixar passar
-            o que ela demonstra. É esse limite que dá credibilidade ao parecer diante do juízo.
-          </p>
-          <p>
-            Não terceirizo análise. Cada documento é lido, cada parecer é redigido e cada
-            esclarecimento é prestado por mim, com retorno direto ao advogado ou à parte.
-          </p>
+  <!-- ==================== SOBRE ==================== -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-grid">
+        <div class="sobre-foto reveal">
+          <img src="img/danielle-escritorio.jpg" alt="Dra. Danielle Crespo em seu escritório" width="1000" height="1500">
         </div>
-        <p class="assinatura">Dra. Danielle Crespo</p>
-        <dl class="registro">
-          <div>
-            <dt>Registro profissional</dt>
-            <dd>CRM-MS 16.924</dd>
+
+        <div class="sobre-texto reveal">
+          <p class="eyebrow">Responsável técnica</p>
+          <h2>Quem analisa, <em>assina</em></h2>
+          <div class="corpo">
+            <p>
+              <b>Dra. Danielle Crespo</b>, médica inscrita no CRM-MS sob o nº 16.924,
+              dedicada à análise médico-pericial e à assistência técnica em demandas
+              que dependem de prova médica.
+            </p>
+            <p>
+              Seu trabalho é traduzir o que está no prontuário, no exame e no laudo
+              para a linguagem que o processo exige — sem exagerar o que a documentação
+              sustenta e sem deixar passar o que ela demonstra. É esse limite que dá
+              credibilidade ao parecer diante do juízo.
+            </p>
+            <p>
+              Análise não é terceirizada. Cada documento é lido, cada parecer é redigido
+              e cada esclarecimento é prestado por ela, com retorno direto ao advogado
+              ou à parte. Conduzida por quem assina.
+            </p>
           </div>
-          <div>
-            <dt>Contato</dt>
-            <dd>(21) 99632-6340</dd>
+          <p class="assinatura">Dra. Danielle Crespo</p>
+
+          <div class="numeros-grid">
+            <div class="numero-item">
+              <span class="numero-val">CRM-MS<br>16.924</span>
+              <span class="numero-label">Registro profissional</span>
+            </div>
+            <div class="numero-item">
+              <span class="numero-val">Brasil</span>
+              <span class="numero-label">Atuação em todo o país</span>
+            </div>
           </div>
-        </dl>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- QUANDO CHAMAR -->
-  <section class="sec wrap quando" id="quando">
-    <div class="sec-head">
-      <p class="eyebrow">Quando chamar</p>
-      <h2>Situações em que vale ouvir um médico antes</h2>
-    </div>
-    <div class="quando">
-      <ul>
-        <li><b>O laudo contrariou a clínica</b> O perito concluiu pela capacidade, mas o prontuário e os exames apontam outra coisa.</li>
-        <li><b>A perícia está marcada</b> Faltam quesitos que obriguem o perito a enfrentar o ponto controvertido.</li>
-        <li><b>O benefício foi negado</b> O INSS indeferiu e é preciso saber se a documentação médica sustenta o recurso.</li>
-      </ul>
-      <ul>
-        <li><b>A seguradora recusou a cobertura</b> A negativa se apoia em interpretação clínica que precisa ser conferida.</li>
-        <li><b>Há suspeita de erro médico</b> É preciso avaliar conduta, protocolo e nexo antes de ajuizar.</li>
-        <li><b>O caso ainda não foi ajuizado</b> Vale saber de antemão se a tese se sustenta tecnicamente.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- DÚVIDAS -->
-  <section class="sec inverso" id="duvidas">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Dúvidas frequentes</p>
-        <h2>Perguntas que <em>chegam sempre</em></h2>
-        <p>O que advogados e partes mais perguntam antes de contratar a assistência técnica.</p>
-      </div>
+  <!-- ==================== DÚVIDAS ==================== -->
+  <section id="duvidas">
+    <div class="container">
+      <p class="eyebrow reveal">Dúvidas frequentes</p>
+      <h2 class="reveal">Perguntas que <em>chegam sempre</em></h2>
+      <p class="sec-sub reveal">
+        O que advogados e partes mais perguntam antes de contratar a assistência técnica.
+      </p>
 
       <div class="faq-list">
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Qual a diferença entre o perito do juízo e o assistente técnico?</summary>
           <p>O perito é nomeado pelo juiz e trabalha para o juízo. O assistente técnico é contratado pela parte e atua no interesse dela — acompanha o exame, elabora quesitos, critica o laudo e apresenta parecer divergente quando o caso exige. Os dois são médicos, mas só o assistente responde a quem o contratou.</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Em que momento do processo devo contratar?</summary>
-          <p>Quanto antes, melhor. Antes de ajuizar, a análise de viabilidade diz se a tese tem sustentação técnica e quais provas faltam. Depois de designada a perícia, ainda dá tempo de apresentar quesitos. Com o laudo já juntado, cabe a análise crítica e o parecer divergente. Cada etapa tem um prazo próprio no processo.</p>
+          <p>Quanto antes, melhor. Antes de ajuizar, a análise de viabilidade diz se a tese tem sustentação técnica e quais provas faltam. Depois de designada a perícia, ainda dá tempo de apresentar quesitos. Com o laudo já juntado, cabe a análise crítica e o parecer divergente. Cada etapa tem prazo próprio no processo.</p>
         </details>
 
-        <details class="faq-item">
-          <summary>Preciso levar o paciente para avaliação?</summary>
-          <p>Nem sempre. Boa parte do trabalho é documental — prontuários, exames, relatórios e o laudo pericial. O exame presencial é necessário quando há acompanhamento do ato pericial ou quando a avaliação clínica direta é indispensável para a conclusão.</p>
-        </details>
-
-        <details class="faq-item">
+        <details class="faq-item reveal">
           <summary>Quais documentos devo enviar na primeira conversa?</summary>
           <p>Tudo que já existir: prontuário, exames de imagem e laboratoriais, relatórios e atestados dos médicos assistentes, laudos de internação e, se o processo já estiver em curso, a petição inicial e o laudo pericial dos autos.</p>
         </details>
 
-        <details class="faq-item">
+        <details class="faq-item reveal">
+          <summary>É sempre necessário examinar o periciando?</summary>
+          <p>Nem sempre. Boa parte do trabalho é documental — prontuários, exames, relatórios e o laudo pericial. O exame presencial entra quando há acompanhamento do ato pericial ou quando a avaliação clínica direta é indispensável para a conclusão.</p>
+        </details>
+
+        <details class="faq-item reveal">
           <summary>O parecer garante ganho de causa?</summary>
           <p>Não. Nenhum parecer honesto promete resultado. O que a assistência técnica faz é garantir que a prova médica seja lida corretamente e que as falhas do laudo pericial — método, omissões, fundamentação — sejam apontadas de forma técnica. A decisão continua sendo do juízo.</p>
         </details>
 
-        <details class="faq-item">
-          <summary>O atendimento é só no Rio de Janeiro?</summary>
-          <p>Não. A análise documental e a elaboração de pareceres são feitas para processos de todo o Brasil. O acompanhamento presencial do ato pericial depende da localidade e da agenda, e é combinado caso a caso.</p>
+        <details class="faq-item reveal">
+          <summary>O atendimento é feito em todo o Brasil?</summary>
+          <p>Sim. A análise documental e a elaboração de pareceres são feitas para processos de todo o país. O acompanhamento presencial do ato pericial depende da localidade e da agenda, e é combinado caso a caso.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- FECHAMENTO -->
-  <section class="fechamento">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Consultoria imediata</p>
-        <h2>Envie o caso. Eu digo o que a documentação médica sustenta.</h2>
-        <p>
-          Retorno direto comigo, sem intermediários. Para a primeira conversa, tenha em mãos
+  <!-- ==================== CTA ==================== -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-top reveal">
+        <span class="badge">Consultoria imediata</span>
+        <h2>Envie o caso. Eu digo o que a <em>documentação sustenta</em>.</h2>
+        <p class="cta-sub">
+          Retorno direto, sem intermediários. Para a primeira conversa, tenha em mãos
           o que já existe: prontuário, exames, laudos e, se houver, a perícia dos autos.
         </p>
       </div>
-      <div class="acoes">
-        <a class="btn btn-wa" href="https://wa.me/5521996326340" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
-          (21) 99632-6340
-        </a>
-        <a class="btn btn-ghost" href="tel:+5521996326340">Ligar agora</a>
+
+      <a class="btn-cta reveal" href="https://wa.me/5521996326340" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+        Falar no WhatsApp
+      </a>
+
+      <div class="cta-info reveal">
+        <div class="cta-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+          <p class="cta-info-text"><strong>Atuação em todo o Brasil</strong>Análise documental e pareceres para processos de qualquer estado.</p>
+        </div>
+
+        <div class="cta-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg>
+          <p class="cta-info-text"><strong>(21) 99632-6340</strong><a href="https://wa.me/5521996326340" target="_blank" rel="noopener">WhatsApp e telefone</a></p>
+        </div>
+
+        <div class="cta-info-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <p class="cta-info-text"><strong>Agenda combinada caso a caso</strong>Acompanhamento de perícias e audiências conforme a designação.</p>
+        </div>
       </div>
     </div>
   </section>
 </main>
 
+<a class="whats-float" href="https://wa.me/5521996326340" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg>
+</a>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Danielle Crespo</div>
+    <div class="footer-cargo">Médica · CRM-MS 16.924</div>
+
+    <nav class="footer-links" aria-label="Rodapé">
+      <a href="#servicos">Serviços</a>
+      <a href="#areas">Áreas</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#duvidas">Dúvidas</a>
+      <a href="https://wa.me/5521996326340" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+
+    <div class="footer-line">
+      <span>Atuação em todo o Brasil · (21) 99632-6340</span>
+      <span>&copy; 2026 Dra. Danielle Crespo · Assistência técnica médica</span>
+    </div>
+  </div>
+</footer>
+
 <script>
+  // cabeçalho que muda ao rolar
+  (function(){
+    var h=document.getElementById('topo');
+    function onScroll(){
+      if(window.scrollY>40) h.classList.add('scrolled');
+      else h.classList.remove('scrolled');
+    }
+    onScroll();
+    window.addEventListener('scroll',onScroll,{passive:true});
+  })();
+
   // menu do celular
   (function(){
     var b=document.getElementById('menuBtn'),
-        p=document.getElementById('menuPainel'),
-        f=document.getElementById('menuFechar');
-    if(!b||!p) return;
+        n=document.getElementById('mobileNav'),
+        c=document.getElementById('menuClose');
+    if(!b||!n) return;
     function abrir(v){
-      p.dataset.aberto=v?'1':'0';
-      p.setAttribute('aria-hidden',v?'false':'true');
+      n.classList.toggle('open',v);
+      n.setAttribute('aria-hidden',v?'false':'true');
       b.setAttribute('aria-expanded',v?'true':'false');
       document.body.style.overflow=v?'hidden':'';
     }
     b.addEventListener('click',function(){abrir(true)});
-    if(f) f.addEventListener('click',function(){abrir(false)});
-    p.addEventListener('click',function(e){ if(e.target.tagName==='A') abrir(false); });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape') abrir(false); });
+    if(c) c.addEventListener('click',function(){abrir(false)});
+    n.addEventListener('click',function(e){if(e.target.tagName==='A') abrir(false)});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape') abrir(false)});
   })();
 
-  // A assinatura sublinha-se quando entra em tela. Sem JS ou sem suporte,
-  // a classe é aplicada de imediato — o traço nunca fica faltando.
+  // revelação ao rolar — sem JS ou sem suporte, tudo já fica visível
   (function(){
-    var a=document.querySelector('.sobre .assinatura');
-    if(!a) return;
+    var els=document.querySelectorAll('.reveal');
     if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches){
-      a.classList.add('escrita');return;
+      els.forEach(function(el){el.classList.add('vis')});
+      return;
     }
-    var io=new IntersectionObserver(function(e){
-      e.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('escrita'); io.unobserve(x.target);} });
-    },{threshold:.6});
-    io.observe(a);
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(x){
+        if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target);}
+      });
+    },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){io.observe(el)});
   })();
 </script>
-
-<a class="zap" href="https://wa.me/5521996326340" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.13h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.17 8.17 0 0 1-1.26-4.36c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.21-8.24 8.21Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.8-.78.97-.14.16-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07s.89 2.4 1.01 2.56c.12.17 1.74 2.66 4.22 3.73.59.25 1.05.4 1.41.52.59.19 1.13.16 1.56.1.47-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29Z"/></svg></a>
-
-<footer>
-  <div class="wrap foot">
-    <div class="dados">
-      <span class="nome-rodape">Dra. Danielle Crespo</span>
-      <span>CRM-MS 16.924</span>
-      <a href="https://wa.me/5521996326340" target="_blank" rel="noopener">(21) 99632-6340</a>
-      <span>Atuação em todo o Brasil</span>
-    </div>
-    <span>&copy; 2026 Dra. Danielle Crespo &middot; Assistência técnica médica</span>
-  </div>
-</footer>
