@@ -227,13 +227,17 @@ header.scrolled .menu-btn{color:var(--escuro)}
     display:grid;
     grid-template-columns:1fr minmax(420px,46%);
     align-items:stretch;
-    min-height:min(100svh,820px);
+    min-height:min(84svh,660px);
+    max-height:min(88svh,720px);
+    grid-template-rows:minmax(0,1fr);
     background:var(--escuro);
   }
   .hero-img{
     position:relative;inset:auto;
     grid-column:2;grid-row:1;
-    height:100%;
+    width:100%;height:100%;
+    min-height:0;max-height:100%;
+    align-self:stretch;
     object-position:50% 20%;
   }
   /* O overlay deixa de escurecer a foto toda: fica so na coluna da
@@ -252,15 +256,18 @@ header.scrolled .menu-btn{color:var(--escuro)}
       linear-gradient(to bottom,
         rgba(29,42,67,.52) 0%,
         rgba(29,42,67,.12) 22%,
-        rgba(29,42,67,0) 50%);
+        rgba(29,42,67,0) 50%,
+        rgba(29,42,67,.10) 82%,
+        rgba(29,42,67,.55) 94%,
+        var(--escuro) 100%);
   }
   .hero-content{
     grid-column:1;grid-row:1;
     display:flex;flex-direction:column;justify-content:center;
-    padding:88px 48px 88px 6vw;
+    padding:56px 48px 56px 6vw;
     max-width:none;
   }
-  .hero-content h1{font-size:clamp(42px,3.8vw,62px)}
+  .hero-content h1{font-size:clamp(40px,3.4vw,56px)}
   .hero-content .hero-sub{max-width:46ch}
   .hero-content .btn-cta{display:inline-flex;width:auto;margin-left:0;margin-right:0;align-self:flex-start}
 }
